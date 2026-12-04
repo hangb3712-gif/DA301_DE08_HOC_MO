@@ -1,0 +1,5 @@
+﻿status,transaction_count,total_revenue_vnd,total_cost_vnd,total_gross_profit_vnd,recognition_rule
+CANCELLED,3127,0,0,0,"Theo Mục 5 DATA_DICTIONARY.md: CANCELLED & RETURNED ghi nhận r = 0, c = 0, g = 0 (không trừ doanh thu lần 2)"
+COMPLETED,39754,465720850973,260414803480,205306047493,"Ghi nhận r = ROUND_HALF_UP(qty * unit_price * (1 - discount_rate)), c = qty * unit_cost, g = r - c"
+RETURNED,2239,0,0,0,"Theo Mục 5 DATA_DICTIONARY.md: CANCELLED & RETURNED ghi nhận r = 0, c = 0, g = 0 (không trừ doanh thu lần 2)"
+TOTAL_CLEAN,45120,465720850973,260414803480,205306047493,Tổng toàn bộ clean = tổng COMPLETED vì CANCELLED & RETURNED có r = 0

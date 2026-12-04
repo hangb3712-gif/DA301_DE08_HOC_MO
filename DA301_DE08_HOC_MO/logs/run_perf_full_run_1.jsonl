@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-04T11:58:21.008136+00:00", "run_id": "perf_full_run_1", "event_type": "PIPELINE_START", "run_mode": "historical_2025", "resume_from": null}
+{"timestamp": "2026-12-04T11:58:30.697560+00:00", "run_id": "perf_full_run_1", "event_type": "SKILL_RESULT", "skill_id": "SKL_01_DATA_PREP", "status": "SUCCESS", "duration_ms": 9686}
+{"timestamp": "2026-12-04T11:58:32.846995+00:00", "run_id": "perf_full_run_1", "event_type": "SKILL_RESULT", "skill_id": "SKL_02_EDA", "status": "SUCCESS", "duration_ms": 2151}
+{"timestamp": "2026-12-04T11:58:33.136475+00:00", "run_id": "perf_full_run_1", "event_type": "SKILL_RESULT", "skill_id": "SKL_03_KPI", "status": "SUCCESS", "duration_ms": 287}
+{"timestamp": "2026-12-04T11:58:35.073704+00:00", "run_id": "perf_full_run_1", "event_type": "SKILL_RESULT", "skill_id": "SKL_04_DIAGNOSIS", "status": "SUCCESS", "duration_ms": 1935}
+{"timestamp": "2026-12-04T11:58:35.074711+00:00", "run_id": "perf_full_run_1", "event_type": "PIPELINE_COMPLETED", "completed_skills": ["SKL_01_DATA_PREP", "SKL_02_EDA", "SKL_03_KPI", "SKL_04_DIAGNOSIS"], "total_duration_ms": 14066}

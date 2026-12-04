@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "name": "hoc-mo-da301-de08-agent",
+  "public": true,
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://REPLACE_WITH_RENDER_BACKEND_URL/api/$1"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/public/index.html"
+    }
+  ]
+}

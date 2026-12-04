@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-04T08:37:57.507021+00:00", "run_id": "task2_20261204_153757", "event_type": "PIPELINE_START", "run_mode": "historical_2025", "resume_from": null}
+{"timestamp": "2026-12-04T08:38:06.811532+00:00", "run_id": "task2_20261204_153757", "event_type": "SKILL_RESULT", "skill_id": "SKL_01_DATA_PREP", "status": "SUCCESS"}
+{"timestamp": "2026-12-04T08:38:06.811532+00:00", "run_id": "task2_20261204_153757", "event_type": "CHECKPOINT", "skill_id": "SKL_01_DATA_PREP", "checkpoint_id": "CP1_SCHEMA", "decision": "CONTINUE"}
+{"timestamp": "2026-12-04T08:38:06.811532+00:00", "run_id": "task2_20261204_153757", "event_type": "CHECKPOINT", "skill_id": "SKL_01_DATA_PREP", "checkpoint_id": "CP2_CLEAN_JOIN", "decision": "WARN"}
+{"timestamp": "2026-12-04T08:38:06.817937+00:00", "run_id": "task2_20261204_153757", "event_type": "CHECKPOINT", "skill_id": "SKL_01_DATA_PREP", "checkpoint_id": "CP3_ACCEPTANCE", "decision": "WARN"}
+{"timestamp": "2026-12-04T08:38:06.817937+00:00", "run_id": "task2_20261204_153757", "event_type": "PIPELINE_COMPLETED", "status": "PARTIAL_COMPLETED", "completed_skills": ["SKL_01_DATA_PREP"]}

@@ -1,0 +1,50 @@
+[
+  {
+    "hypothesis_id": "H1",
+    "hypothesis_name": "Quan hệ giữa discount_rate và attendance_pct (COMPLETED)",
+    "H0": "Không có tương quan đơn điệu giữa discount_rate và attendance_pct (rho = 0).",
+    "H1": "Tồn tại tương quan đơn điệu giữa discount_rate và attendance_pct (rho != 0).",
+    "method": "Spearman Rank Correlation (tái kiểm chứng từ Task 3)",
+    "assumptions": "Các giao dịch độc lập; phi tham số, không yêu cầu phân phối chuẩn.",
+    "sample_size": 39754,
+    "test_statistic": "Spearman rho = 0.006832",
+    "p_value": 0.173122,
+    "alpha": 0.05,
+    "effect_size_or_ci": "rho = +0.0068 (gần bằng 0)",
+    "conclusion": "CHƯA ĐỦ CƠ SỞ BÁC BỎ H0 (không có tương quan có ý nghĩa thống kê)",
+    "business_meaning": "Không có bằng chứng cho thấy tăng giảm học phí kéo theo tăng hay giảm tỷ lệ tham gia ở cấp toàn tập; chính sách giảm giá sâu không tự động cải thiện tương tác học viên.",
+    "limitations": "Tương quan không chứng minh nhân quả; có thể còn yếu tố hành vi học viên chưa đo lường."
+  },
+  {
+    "hypothesis_id": "H2",
+    "hypothesis_name": "Khác biệt attendance_pct giữa 3 kênh tuyển sinh có kiểm soát cơ cấu category",
+    "H0": "Sau khi kiểm soát cơ cấu category, không có sự khác biệt về attendance_pct trung bình giữa DIRECT, WEBSITE và PARTNER.",
+    "H1": "Sau khi kiểm soát category, tồn tại sự khác biệt về attendance_pct giữa ít nhất 2 kênh.",
+    "method": "OLS Regression có biến kiểm soát cố định category (attendance_pct ~ channel + category) + Partial F-test + hậu kiểm Bonferroni (3 cặp)",
+    "assumptions": "Cỡ mẫu rất lớn (N=39,754, định lý giới hạn trung tâm bảo đảm ước lượng OLS ổn định); kiểm soát hoàn toàn 4 nhóm category.",
+    "sample_size": 39754,
+    "test_statistic": "Partial F(2, 39748) = 0.9245; PARTNER vs DIRECT: beta = -0.3514 đpt (t = -1.3063)",
+    "p_value": 0.396743,
+    "alpha": 0.05,
+    "effect_size_or_ci": "Partial eta^2 = 0.000047; 95% CI (PARTNER vs DIRECT) = [-0.879, +0.176] đpt; p_Bonf(PARTNER vs DIRECT) = 0.5744; p_Bonf(WEBSITE vs DIRECT) = 0.9830",
+    "conclusion": "CHƯA ĐỦ CƠ SỞ BÁC BỎ H0 (F-test p > 0.05, effect size gần 0)",
+    "business_meaning": "Chênh lệch tỷ lệ tham gia giữa PARTNER (62,43%) và DIRECT (62,78%) chỉ khoảng -0,35 điểm % và KHÔNG có ý nghĩa thống kê hay thực tiễn sau khi kiểm soát category. Vấn đề chính của kênh PARTNER nằm ở doanh thu Q4 sụt giảm -21,93% và chiết khấu cao (10,62%), không phải ở mức độ tham gia học bị tụt hậu nghiêm trọng.",
+    "limitations": "Chỉ phản ánh chỉ số tham gia được ghi nhận (attendance_pct), TUYỆT ĐỐI không phản ánh chất lượng giảng dạy hay kết quả học tập; chưa kiểm soát đặc điểm cá nhân/giảng viên."
+  },
+  {
+    "hypothesis_id": "H3",
+    "hypothesis_name": "Đóng góp không đồng đều theo kênh & nhóm khóa học vào biến động doanh thu Q3–Q4/2025",
+    "H0": "Mức biến động doanh thu Q3->Q4 phân bổ đồng đều giữa các kênh/nhóm khóa và không có khác biệt doanh thu trung bình/giao dịch giữa Q3 và Q4.",
+    "H1": "Biến động doanh thu Q3->Q4 tập trung bất đối xứng ở một số kênh/nhóm khóa (và AOV Q4 khác Q3).",
+    "method": "Phân rã đóng góp kế toán đối soát 0 VNĐ (Variance Decomposition) + kiểm định Welch t-test cho doanh thu giao dịch Q4 vs Q3",
+    "assumptions": "Các nhóm trong cùng một chiều không giao nhau; phân rã mang tính kế toán (không phải bằng chứng nhân quả); Welch t-test không đòi hỏi phương sai bằng nhau.",
+    "sample_size": 19907,
+    "test_statistic": "Welch t(19479) = 2.4989 (AOV Q4 - Q3 = +626,267 VNĐ/GD); Net delta = +2,316,746,530 VNĐ",
+    "p_value": 0.012467,
+    "alpha": 0.05,
+    "effect_size_or_ci": "PARTNER: -8.93 tỷ (-385.4% share); DIRECT: +5.84 tỷ (+252.3%); WEBSITE: +5.40 tỷ (+233.1%); LANGUAGE: +8.10 tỷ (+349.7%)",
+    "conclusion": "BÁC BỎ H0 (phân rã kế toán cho thấy phân hóa cực mạnh và AOV Q4 tăng có ý nghĩa thống kê, p < 0.05)",
+    "business_meaning": "Tăng trưởng +2,32 tỷ VNĐ ở Q4 hoàn toàn nhờ DIRECT (+5,84 tỷ), WEBSITE (+5,40 tỷ) và nhóm LANGUAGE (+8,10 tỷ) bù đắp cho cú sụt giảm nghiêm trọng của kênh PARTNER (-8,93 tỷ) và nhóm OFFICE (-3,12 tỷ).",
+    "limitations": "Phân rã đóng góp là quan hệ cộng trừ kế toán, không chứng minh quan hệ nhân quả trực tiếp."
+  }
+]

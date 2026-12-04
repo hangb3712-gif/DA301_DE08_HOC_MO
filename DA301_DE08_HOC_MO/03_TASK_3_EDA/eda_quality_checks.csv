@@ -1,0 +1,6 @@
+﻿check_name,actual_value,threshold_condition,result,next_action
+Input schema & required columns,"33 columns, 0 missing required",All 20 required columns present,CONTINUE,Proceed to COMPLETED filter & descriptive statistics
+Primary key uniqueness (record_id),"45,120 unique / 45,120 rows",unique_record_id == total_rows,CONTINUE,Proceed
+COMPLETED subset & missing check,"N=39,754 (rev_null=0, disc_null=0, att_null=0)",N > 0 and no missing revenue,CONTINUE,Proceed with full COMPLETED dataset
+Valid outliers retained check,"257 total flagged (248 COMPLETED, chiếm 6.56% doanh thu)",Retain all valid outliers; inspect >= 2 cases,WARN,Retain in dataset; report both Mean and Median/IQR and run sensitivity analysis
+Charts & hypotheses completeness,"4 PNG charts (300 DPI), 3 structured hypotheses",>= 4 valid PNG charts and >= 2 testable hypotheses,CONTINUE,Hand off EDA results & hypotheses.json to Task 4 (Hằng) and Task 5 (Vi)

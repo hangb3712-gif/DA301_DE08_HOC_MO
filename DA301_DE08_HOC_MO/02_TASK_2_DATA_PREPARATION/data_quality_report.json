@@ -1,0 +1,182 @@
+{
+  "run_id": "task2_historical_2025",
+  "run_mode": "historical_2025",
+  "duration_ms": 8918,
+  "manifest_checks": [
+    {
+      "file": "context.csv",
+      "expected_rows": 360,
+      "sha256_match": true
+    },
+    {
+      "file": "events.csv",
+      "expected_rows": 71824,
+      "sha256_match": true
+    },
+    {
+      "file": "items.csv",
+      "expected_rows": 120,
+      "sha256_match": true
+    },
+    {
+      "file": "parties.csv",
+      "expected_rows": 6000,
+      "sha256_match": true
+    },
+    {
+      "file": "replay_batch.csv",
+      "expected_rows": 1050,
+      "sha256_match": true
+    },
+    {
+      "file": "source_A.csv",
+      "expected_rows": 24000,
+      "sha256_match": true
+    },
+    {
+      "file": "source_B.csv",
+      "expected_rows": 24480,
+      "sha256_match": true
+    },
+    {
+      "file": "targets.csv",
+      "expected_rows": 360,
+      "sha256_match": true
+    },
+    {
+      "file": "units.csv",
+      "expected_rows": 30,
+      "sha256_match": true
+    }
+  ],
+  "source_row_counts": {
+    "source_A.csv": 24000,
+    "source_B.csv": 24480
+  },
+  "reconciliation": {
+    "raw_rows": 48480,
+    "clean_rows": 45120,
+    "quarantine_rows": 2880,
+    "duplicate_rows": 480,
+    "row_balance_ok": true,
+    "join_row_preserved": true,
+    "join_revenue_preserved": true,
+    "conflicting_duplicate_groups": 0,
+    "clean_total_revenue_vnd": 465720850973,
+    "clean_total_gross_profit_vnd": 205306047493
+  },
+  "clean_status_distribution": {
+    "COMPLETED": 39754,
+    "CANCELLED": 3127,
+    "RETURNED": 2239
+  },
+  "quarantine_by_category": {
+    "OUT_OF_RANGE": 960,
+    "INVALID_FOREIGN_KEY": 480,
+    "INVALID_NUMERIC": 480,
+    "INVALID_DATE": 480,
+    "MISSING_KEY": 480
+  },
+  "quarantine_top_reasons": {
+    "INVALID_FK_COURSE_ID:UNKNOWN": 480,
+    "INVALID_UNIT_PRICE:not_available": 480,
+    "DISCOUNT_RATE_OUT_OF_RANGE:1.2": 480,
+    "QUANTITY_LE_ZERO:0": 480,
+    "INVALID_DATE_VALUE": 480,
+    "MISSING_CAMPUS_ID": 480
+  },
+  "outliers": {
+    "count": 257,
+    "upper_revenue_fence_vnd": 29569375.0,
+    "upper_quantity_fence": 7.0,
+    "max_revenue_vnd": 721505400,
+    "max_quantity": 210
+  },
+  "events_summary": {
+    "raw_events_rows": 71824,
+    "duplicate_event_ids": 0,
+    "unique_event_record_ids": 35897,
+    "matched_clean_transactions": 33708,
+    "events_on_quarantined_transactions": 2189,
+    "events_unmatched_other": 0,
+    "clean_transactions_without_events": 11412
+  },
+  "join_validations": [
+    {
+      "join_step": "clean LEFT JOIN units (campus_id)",
+      "rows_before": 45120,
+      "rows_after": 45120,
+      "unique_record_id_before": 45120,
+      "unique_record_id_after": 45120,
+      "revenue_before_vnd": 465720850973,
+      "revenue_after_vnd": 465720850973,
+      "unmatched_keys": 0,
+      "validation_passed": true
+    },
+    {
+      "join_step": "integrated LEFT JOIN items (course_id)",
+      "rows_before": 45120,
+      "rows_after": 45120,
+      "unique_record_id_before": 45120,
+      "unique_record_id_after": 45120,
+      "revenue_before_vnd": 465720850973,
+      "revenue_after_vnd": 465720850973,
+      "unmatched_keys": 0,
+      "validation_passed": true
+    },
+    {
+      "join_step": "integrated LEFT JOIN parties (learner_id)",
+      "rows_before": 45120,
+      "rows_after": 45120,
+      "unique_record_id_before": 45120,
+      "unique_record_id_after": 45120,
+      "revenue_before_vnd": 465720850973,
+      "revenue_after_vnd": 465720850973,
+      "unmatched_keys": 0,
+      "validation_passed": true
+    },
+    {
+      "join_step": "integrated LEFT JOIN events_aggregated (record_id)",
+      "rows_before": 45120,
+      "rows_after": 45120,
+      "unique_record_id_before": 45120,
+      "unique_record_id_after": 45120,
+      "revenue_before_vnd": 465720850973,
+      "revenue_after_vnd": 465720850973,
+      "unmatched_keys": 11412,
+      "validation_passed": true
+    },
+    {
+      "join_step": "monthly_campus_summary LEFT JOIN targets & context (month, campus_id)",
+      "rows_before": 360,
+      "rows_after": 360,
+      "unique_record_id_before": 45120,
+      "unique_record_id_after": 45120,
+      "revenue_before_vnd": 465720850973,
+      "revenue_after_vnd": 465720850973,
+      "unmatched_keys": 0,
+      "validation_passed": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint_id": "CP1_SCHEMA",
+      "decision": "CONTINUE",
+      "message": "Đủ tệp, đủ 12 cột bắt buộc sau schema_mapping và khóa danh mục duy nhất ({'source_A.csv': 24000, 'source_B.csv': 24480})."
+    },
+    {
+      "checkpoint_id": "CP2_RECONCILIATION",
+      "decision": "WARN",
+      "message": "Đối soát khớp 100%: raw (48480) = clean (45120) + quarantine (2880) + dup (480). Xung đột trùng mã: 0. Ngoại lai hợp lệ giữ lại: 257."
+    },
+    {
+      "checkpoint_id": "CP3_JOIN_VALIDATION",
+      "decision": "WARN",
+      "message": "Tất cả phép nối bảo toàn 100% số dòng (45120) và tổng doanh thu (465,720,850,973 VNĐ). Giao dịch không có event: 11412."
+    }
+  ],
+  "warnings": [
+    "WARN_VALID_OUTLIERS_RETAINED: Phát hiện 257 giao dịch ngoại lai hợp lệ (revenue > 29,569,375 VNĐ hoặc quantity > 7.0). Đã gắn cờ và GIỮ NGUYÊN theo quy tắc từ điển."
+  ],
+  "errors": []
+}

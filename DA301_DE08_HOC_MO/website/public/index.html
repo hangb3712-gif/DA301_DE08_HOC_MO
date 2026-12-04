@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Mở – Business Diagnostic Agent (DA301 Đề 08)</title>
+  <style>
+    :root { --navy: #1B365D; --blue: #2B6CB0; --amber: #D97706; --green: #2F855A; --red: #C53030; --bg: #F4F7FA; --card: #FFFFFF; --text: #1A202C; }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 24px 32px; }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; opacity: 0.9; font-size: 14px; }
+    .container { max-width: 1220px; margin: 20px auto; padding: 0 20px 48px; }
+    .card { background: var(--card); border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card h2 { margin: 0 0 12px; color: var(--navy); font-size: 18px; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .kpi-box { background: #F8FAFC; border-left: 4px solid var(--blue); border-radius: 6px; padding: 12px 14px; }
+    .kpi-box .label { font-size: 12px; color: #4A5568; text-transform: uppercase; font-weight: 600; }
+    .kpi-box .val { font-size: 20px; font-weight: 700; color: var(--navy); margin: 4px 0; }
+    .kpi-box .sub { font-size: 12px; color: #4A5568; }
+    .btn { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn:hover { background: var(--navy); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-amber { background: var(--amber); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+    .badge-CONTINUE, .badge-COMPLETED { background: #E6F4EA; color: var(--green); }
+    .badge-WARN { background: #FEF3C7; color: #92400E; }
+    .badge-HALT, .badge-HALTED_CHECKPOINT, .badge-FAILED { background: #FEE2E2; color: var(--red); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { border: 1px solid #E2E8F0; padding: 8px 10px; text-align: left; }
+    th { background: var(--navy); color: #fff; }
+    tr:nth-child(even) { background: #F8FAFC; }
+    .chart-img { width: 100%; border: 1px solid #E2E8F0; border-radius: 6px; margin-top: 8px; }
+    .hidden { display: none; }
+    .status-bar { padding: 12px 16px; border-radius: 6px; background: #EDF2F7; margin-top: 12px; font-size: 14px; }
+    .download-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dl-link { display: inline-block; padding: 6px 12px; background: #EDF2F7; color: var(--navy); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #CBD5E0; }
+    .dl-link:hover { background: var(--blue); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Học Mở – Business Diagnostic Agent</h1>
+    <p>DA301 Đề 08: Chẩn đoán doanh thu khóa học và tương tác học viên | Nhóm 6 (Yến · Duy · Ly · Hằng · Vi) | Single Source of Truth (Orchestrator + 4 Skills)</p>
+  </header>
+
+  <div class="container">
+    <!-- A. Giới thiệu & Hướng dẫn -->
+    <div class="card">
+      <h2>A. Giới thiệu & Hướng dẫn sử dụng</h2>
+      <p>Hệ thống <strong>Business Diagnostic Agent</strong> xử lý trực tiếp toàn bộ <strong>48.480 giao dịch thô</strong> và <strong>71.824 dòng sự kiện</strong> bằng Python thông qua <code>AnalyticsAgentOrchestrator</code> và 4 Skills chuẩn hóa (<code>SKL_01_DATA_PREP</code> → <code>SKL_02_EDA</code> → <code>SKL_03_KPI</code> → <code>SKL_04_DIAGNOSIS</code>) kèm 3 chốt kiểm tra Human-in-the-loop (<code>CONTINUE</code> / <code>WARN</code> / <code>HALT</code>).</p>
+      <p style="font-size:13px;color:#4A5568;"><strong>Hướng dẫn:</strong> (1) Chọn bộ dữ liệu chuẩn Đề 08 hoặc tải lên tệp CSV kiểm thử (tối đa 25MB, không ghi đè dữ liệu gốc); (2) Bấm <em>Kích hoạt Agent xử lý thực tế</em>; (3) Theo dõi trạng thái Checkpoint, xem KPI/Biểu đồ/Insight và tải xuống các tệp kết quả.</p>
+    </div>
+
+    <!-- B. Khu vực nhập dữ liệu & C. Thực thi Agent -->
+    <div class="card">
+      <h2>B & C. Nhập dữ liệu & Kích hoạt Agent xử lý thực tế</h2>
+      <div class="grid-2">
+        <div>
+          <label><strong>1. Chọn nguồn dữ liệu xử lý:</strong></label><br/>
+          <select id="runMode" style="margin-top:6px;padding:8px;width:100%;border-radius:6px;border:1px solid #CBD5E0;">
+            <option value="historical_2025">Bộ dữ liệu lịch sử Đề 08 đầy đủ (48.480 dòng + 71.824 sự kiện – Full 4 Skills)</option>
+            <option value="replay_test">Lô kiểm thử nạp lại replay_batch.csv (1.050 dòng – 01/2026 trên bản sao trạng thái)</option>
+          </select>
+        </div>
+        <div>
+          <label><strong>2. Hoặc tải lên tệp CSV tùy chỉnh (kiểm tra schema 12 cột):</strong></label><br/>
+          <input type="file" id="csvUpload" accept=".csv" style="margin-top:6px;width:100%;" />
+          <div id="uploadMsg" style="font-size:12px;margin-top:4px;color:#4A5568;"></div>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btn" id="runBtn" onclick="triggerAgent()">Kích hoạt Agent xử lý thực tế</button>
+        <span id="runSpinner" class="hidden" style="font-weight:600;color:var(--blue);">Đang chạy Orchestrator & 4 Skills trên Backend Python...</span>
+      </div>
+      <div id="statusBox" class="status-bar hidden"></div>
+    </div>
+
+    <!-- D. Khu vực xem kết quả -->
+    <div id="resultsArea" class="hidden">
+      <div class="card">
+        <h2>D1. Trạng thái Thực thi & Checkpoints (Human-in-the-loop)</h2>
+        <div id="checkpointTable"></div>
+      </div>
+
+      <div class="card" id="dqCard">
+        <h2>D2. Chất lượng dữ liệu & Đối soát (SKL_01_DATA_PREP)</h2>
+        <div class="grid-3" id="dqGrid"></div>
+      </div>
+
+      <div class="card" id="kpiCard">
+        <h2>D3. 6 KPI trọng tâm & So sánh Q3 – Q4/2025 (SKL_03_KPI)</h2>
+        <div class="grid-3" id="kpiGrid"></div>
+      </div>
+
+      <div class="card" id="decompCard">
+        <h2>D4. Phân rã biến động doanh thu Q4 – Q3/2025 & Biểu đồ thực tế (SKL_04_DIAGNOSIS)</h2>
+        <div id="decompTables"></div>
+        <div class="grid-2" id="chartsGrid"></div>
+      </div>
+
+      <div class="card" id="insightCard">
+        <h2>D5. 3 Insight định lượng & 2 Hành động quản trị</h2>
+        <div id="insightsContent"></div>
+      </div>
+
+      <!-- E. Tải xuống kết quả -->
+      <div class="card">
+        <h2>E. Tải xuống tệp kết quả thực tế (CSV, PNG, DOCX, JSON)</h2>
+        <div id="downloadsArea" class="download-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = window.AGENT_API_BASE || '';
+    let uploadedId = null;
+
+    document.getElementById('csvUpload').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      const msgEl = document.getElementById('uploadMsg');
+      uploadedId = null;
+      if (!file) { msgEl.textContent = ''; return; }
+      if (!file.name.toLowerCase().endsWith('.csv')) {
+        msgEl.innerHTML = '<span style="color:#C53030">Lỗi: Chỉ chấp nhận tệp định dạng .csv</span>';
+        return;
+      }
+      const text = await file.text();
+      msgEl.textContent = 'Đang kiểm tra schema trên backend...';
+      const resp = await fetch(`${API_BASE}/api/v1/upload`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ filename: file.name, content: text })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        msgEl.innerHTML = `<span style="color:#C53030">${data.error || 'Lỗi tải tệp'}</span>`;
+        return;
+      }
+      uploadedId = data.upload_id;
+      msgEl.innerHTML = data.schema_valid
+        ? `<span style="color:#2F855A">✓ ${data.message} (ID: ${data.upload_id})</span>`
+        : `<span style="color:#D97706">⚠ ${data.message} (ID: ${data.upload_id})</span>`;
+    });
+
+    function fmtNum(v) { return v == null ? 'NA' : Number(v).toLocaleString('vi-VN'); }
+
+    async function triggerAgent() {
+      const btn = document.getElementById('runBtn');
+      const spin = document.getElementById('runSpinner');
+      const statusBox = document.getElementById('statusBox');
+      btn.disabled = true; spin.classList.remove('hidden'); statusBox.classList.add('hidden');
+
+      try {
+        const mode = document.getElementById('runMode').value;
+        const resp = await fetch(`${API_BASE}/api/v1/runs`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ run_mode: mode, upload_id: uploadedId })
+        });
+        const data = await resp.json();
+        renderResults(data);
+      } catch (err) {
+        statusBox.classList.remove('hidden');
+        statusBox.innerHTML = `<span class="badge badge-FAILED">LỖI KẾT NỐI</span> ${err.message}`;
+      } finally {
+        btn.disabled = false; spin.classList.add('hidden');
+      }
+    }
+
+    function renderResults(data) {
+      const st = data.state || {};
+      const statusBox = document.getElementById('statusBox');
+      statusBox.classList.remove('hidden');
+      statusBox.innerHTML = `
+        <strong>Run ID:</strong> <code>${st.run_id || ''}</code> |
+        <strong>Trạng thái:</strong> <span class="badge badge-${st.status}">${st.status}</span> |
+        <strong>Thời gian thực thi thực tế:</strong> ${fmtNum(st.total_duration_ms)} ms |
+        <strong>Skills hoàn tất:</strong> ${(st.completed_skills || []).join(' → ') || 'Chưa có'}
+        ${(st.errors && st.errors.length) ? `<div style="color:#C53030;margin-top:6px;"><strong>Lỗi HALT:</strong> ${st.errors.join('; ')}</div>` : ''}
+      `;
+
+      document.getElementById('resultsArea').classList.remove('hidden');
+
+      // Checkpoints
+      const cps = st.checkpoints || [];
+      document.getElementById('checkpointTable').innerHTML = cps.length ? `
+        <table><tr><th>Checkpoint</th><th>Quyết định</th><th>Thông tin chi tiết</th></tr>
+        ${cps.map(c => `<tr><td>${c.checkpoint_id}</td><td><span class="badge badge-${c.decision}">${c.decision}</span></td><td>${c.message}</td></tr>`).join('')}
+        </table>` : '<p>Không có dữ liệu checkpoint.</p>';
+
+      // Data Quality
+      const dq = data.data_quality && data.data_quality.reconciliation;
+      document.getElementById('dqCard').classList.toggle('hidden', !dq);
+      if (dq) {
+        document.getElementById('dqGrid').innerHTML = `
+          <div class="kpi-box"><div class="label">Tổng dòng đầu vào</div><div class="val">${fmtNum(dq.raw_rows)}</div><div class="sub">Đối soát khớp: ${dq.row_balance_ok ? 'PASS (Lệch 0)' : 'FAIL'}</div></div>
+          <div class="kpi-box"><div class="label">Dòng sạch / Cách ly / Trùng</div><div class="val">${fmtNum(dq.clean_rows)} / ${fmtNum(dq.quarantine_rows)} / ${fmtNum(dq.duplicate_rows)}</div><div class="sub">Xung đột trùng mã: ${dq.conflicting_duplicate_groups || 0}</div></div>
+          <div class="kpi-box"><div class="label">Doanh thu ghi nhận</div><div class="val">${(dq.clean_total_revenue_vnd / 1e9).toFixed(2)} tỷ VNĐ</div><div class="sub">Bảo toàn phép nối: ${dq.join_revenue_preserved ? 'PASS 100%' : 'FAIL'}</div></div>
+        `;
+      }
+
+      // KPIs
+      const kpi = data.kpi_overall;
+      document.getElementById('kpiCard').classList.toggle('hidden', !kpi);
+      if (kpi) {
+        const q3 = kpi.q3_2025, q4 = kpi.q4_2025;
+        document.getElementById('kpiGrid').innerHTML = `
+          <div class="kpi-box"><div class="label">Doanh thu Q4 vs Q3</div><div class="val">${(q4.revenue_vnd/1e9).toFixed(2)} tỷ</div><div class="sub">Q3: ${(q3.revenue_vnd/1e9).toFixed(2)} tỷ (${((q4.revenue_vnd-q3.revenue_vnd)/q3.revenue_vnd*100).toFixed(2)}%)</div></div>
+          <div class="kpi-box"><div class="label">Lợi nhuận gộp Q4 vs Q3</div><div class="val">${(q4.gross_profit_vnd/1e9).toFixed(2)} tỷ</div><div class="sub">Q3: ${(q3.gross_profit_vnd/1e9).toFixed(2)} tỷ (${((q4.gross_profit_vnd-q3.gross_profit_vnd)/q3.gross_profit_vnd*100).toFixed(2)}%)</div></div>
+          <div class="kpi-box"><div class="label">Biên LN gộp Q4 vs Q3</div><div class="val">${q4.gross_margin_pct.toFixed(2)}%</div><div class="sub">Q3: ${q3.gross_margin_pct.toFixed(2)}% (${(q4.gross_margin_pct-q3.gross_margin_pct).toFixed(2)} đpt)</div></div>
+          <div class="kpi-box"><div class="label">AOV (COMPLETED)</div><div class="val">${(q4.aov_vnd/1e6).toFixed(2)} tr VNĐ</div><div class="sub">Q3: ${(q3.aov_vnd/1e6).toFixed(2)} tr VNĐ (+${((q4.aov_vnd-q3.aov_vnd)/q3.aov_vnd*100).toFixed(2)}%)</div></div>
+          <div class="kpi-box"><div class="label">Hoàn thành chỉ tiêu</div><div class="val">${q4.target_attainment_pct.toFixed(2)}%</div><div class="sub">Q3: ${q3.target_attainment_pct.toFixed(2)}%</div></div>
+          <div class="kpi-box"><div class="label">Tỷ lệ tham gia TB</div><div class="val">${q4.attendance_pct_mean.toFixed(2)}%</div><div class="sub">Q3: ${q3.attendance_pct_mean.toFixed(2)}% (COMPLETED)</div></div>
+        `;
+      }
+
+      // Decomposition & Charts
+      const dec = data.revenue_decomposition;
+      document.getElementById('decompCard').classList.toggle('hidden', !dec);
+      if (dec) {
+        document.getElementById('decompTables').innerHTML = `
+          <table><tr><th>Kênh tuyển sinh</th><th>Q3 (VNĐ)</th><th>Q4 (VNĐ)</th><th>Biến động (VNĐ)</th><th>% Thay đổi</th></tr>
+          ${dec.by_channel.map(r => `<tr><td><strong>${r.channel}</strong></td><td>${fmtNum(r.q3_revenue_vnd)}</td><td>${fmtNum(r.q4_revenue_vnd)}</td><td>${fmtNum(r.delta_revenue_vnd)}</td><td>${r.pct_change_pct}%</td></tr>`).join('')}
+          </table>`;
+        const pngs = (data.downloads || []).filter(d => d.path.endsWith('.png'));
+        document.getElementById('chartsGrid').innerHTML = pngs.map(p => `
+          <div><div style="font-size:12px;font-weight:600;margin-top:8px;">${p.name}</div>
+          <img class="chart-img" src="${API_BASE}/api/v1/runs/${st.run_id}/download/${p.path}" alt="${p.name}" /></div>`).join('');
+      }
+
+      // Insights & Actions
+      const diag = data.diagnosis;
+      document.getElementById('insightCard').classList.toggle('hidden', !diag);
+      if (diag) {
+        document.getElementById('insightsContent').innerHTML = `
+          <h3>3 Insight định lượng</h3>
+          ${diag.insights.map(i => `<p><strong>${i.insight_id}: ${i.title}</strong><br/>${i.quantitative_evidence}</p>`).join('')}
+          <h3>2 Hành động quản trị</h3>
+          ${diag.management_actions.map(a => `<p><strong>${a.action_id}: ${a.action_name}</strong><br/><em>Đối tượng:</em> ${a.target_audience}<br/><em>KPI theo dõi:</em> ${a.tracking_kpis}</p>`).join('')}
+        `;
+      }
+
+      // Downloads
+      document.getElementById('downloadsArea').innerHTML = (data.downloads || []).map(d =>
+        `<a class="dl-link" href="${API_BASE}/api/v1/runs/${st.run_id}/download/${d.path}" target="_blank">⬇ ${d.name} (${(d.bytes/1024).toFixed(1)} KB)</a>`
+      ).join('');
+    }
+  </script>
+</body>
+</html>

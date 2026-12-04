@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "0. Trước nạp replay (bản sao lịch sử 2025)",
+    "state_total_rows": 45120,
+    "state_unique_record_id": 45120,
+    "state_total_revenue_vnd": 465720850973,
+    "batch_new_clean_rows": 0,
+    "batch_duplicate_rows": 0,
+    "batch_quarantine_rows": 0,
+    "status": "BASELINE"
+  },
+  {
+    "stage": "1. Sau nạp replay_batch.csv lần 1 (1.050 dòng: 1.000 mới + 50 cũ)",
+    "state_total_rows": 46120,
+    "state_unique_record_id": 46120,
+    "state_total_revenue_vnd": 476037987009,
+    "batch_new_clean_rows": 1000,
+    "batch_duplicate_rows": 50,
+    "batch_quarantine_rows": 0,
+    "status": "COMPLETED"
+  },
+  {
+    "stage": "2. Sau nạp lại replay_batch.csv lần 2 (trên trạng thái sau lần 1)",
+    "state_total_rows": 46120,
+    "state_unique_record_id": 46120,
+    "state_total_revenue_vnd": 476037987009,
+    "batch_new_clean_rows": 0,
+    "batch_duplicate_rows": 1050,
+    "batch_quarantine_rows": 0,
+    "status": "COMPLETED"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "status": "HALTED_CHECKPOINT",
+  "errors": [
+    "ERR_MISSING_REQUIRED_COLUMN: Tệp source_A.csv thiếu cột bắt buộc: ['unit_price']. Dừng xử lý và giữ nguyên kết quả hợp lệ trước đó."
+  ],
+  "existing_clean_sha256_before": "7a272a2415179e8a770c5f44e0628e16dc93907aa13984d6f0009fef6a6345ee",
+  "existing_clean_sha256_after": "7a272a2415179e8a770c5f44e0628e16dc93907aa13984d6f0009fef6a6345ee",
+  "prior_valid_output_preserved": true
+}

@@ -1,0 +1,6 @@
+﻿check,actual,status
+TC01–TC09 Automated QA Suite,9/9 PASS,PASS
+Independent KPI Validation (>=3 KPI),5/5 PASS,PASS
+Replay Idempotency (2x runs on state copy),Run1==Run2 keys & revenue (diff=0),PASS
+Deterministic 2x Full Pipeline Benchmark,"Run1=14066ms, Run2=13200ms",PASS
+Real Bugs Documented & Fixed,3 real bugs fixed & regression-tested,PASS

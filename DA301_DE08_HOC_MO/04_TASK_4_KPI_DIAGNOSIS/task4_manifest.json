@@ -1,0 +1,187 @@
+{
+  "task": "Task 4 - KPI, Revenue Decomposition & Business Diagnosis (Hang)",
+  "run_id": "task4_kpi_diag_2025",
+  "generated_at_utc": "2026-12-04T11:47:22.134731+00:00",
+  "python_version": "3.12.13",
+  "libraries": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "input_files": {
+    "integrated_transactions": "C:\\Users\\ad\\Bài Giữa môn_Nhóm 6_DA301\\DA301_DE08_HOC_MO\\data\\processed\\integrated_transactions.csv",
+    "targets": "C:\\Users\\ad\\Bài Giữa môn_Nhóm 6_DA301\\targets.csv",
+    "context": "C:\\Users\\ad\\Bài Giữa môn_Nhóm 6_DA301\\context.csv"
+  },
+  "input_rows": 45120,
+  "kpi_reconciliation": {
+    "revenue_preserved": true,
+    "tx_count_preserved": true,
+    "target_not_multiplied": true
+  },
+  "diagnosis_reconciliation": {
+    "all_dimensions_reconciled": true,
+    "cross_dimension_not_summed": true,
+    "scope_guardrail_passed": true
+  },
+  "duration_ms": 2648,
+  "status": "SUCCESS",
+  "artifacts": [
+    {
+      "artifact_key": "kpi_overall_json",
+      "file": "kpi_overall.json",
+      "bytes": 1580,
+      "sha256": "29ff441168806865b49c358447878a936d5b7d6bf019bd35e2b8e7f33db46705"
+    },
+    {
+      "artifact_key": "kpi_monthly_campus_csv",
+      "file": "kpi_monthly_campus.csv",
+      "bytes": 60978,
+      "sha256": "34f44318e3d101eb4253b3bfb5d8a4cc871c121b5021ed93a4ea6de0a055611a"
+    },
+    {
+      "artifact_key": "kpi_q3_vs_q4_json",
+      "file": "kpi_q3_vs_q4.json",
+      "bytes": 3042,
+      "sha256": "7c614009e6e84360428dcaf7b11f056461d9dde5e16e4f129dd2122735e4e65c"
+    },
+    {
+      "artifact_key": "kpi_attendance_by_category_csv",
+      "file": "kpi_attendance_by_category.csv",
+      "bytes": 792,
+      "sha256": "233a236ee095648373dff04ddb072c29850ff11d4c512a56c54fe57f36b8a24b"
+    },
+    {
+      "artifact_key": "core_kpi_results_csv",
+      "file": "core_kpi_results.csv",
+      "bytes": 2944,
+      "sha256": "7e89b57eed6f0947889726690258b0a9c19f34183ab01ee3ea326d4f76b9881e"
+    },
+    {
+      "artifact_key": "additional_kpi_results_csv",
+      "file": "additional_kpi_results.csv",
+      "bytes": 1145,
+      "sha256": "ac908f1bbd99149771f8a6abb246265dbaab76c6d3ac099c2c9481e49ce82588"
+    },
+    {
+      "artifact_key": "quarterly_kpi_comparison_csv",
+      "file": "quarterly_kpi_comparison.csv",
+      "bytes": 1924,
+      "sha256": "03b05688f85da3fe0707deabc2cafca62057041cfe9ac6598f8ff6b0f923f4ac"
+    },
+    {
+      "artifact_key": "revenue_status_reconciliation_csv",
+      "file": "revenue_status_reconciliation.csv",
+      "bytes": 680,
+      "sha256": "a132aa6f3c6ae570cedfc8be311d8516f9b3f9bd4fe736e08b3a68b0cc0964c6"
+    },
+    {
+      "artifact_key": "revenue_decomposition_json",
+      "file": "revenue_decomposition.json",
+      "bytes": 6120,
+      "sha256": "a823da803c0b997290b171fbbb2c39bd7cb1650dcf66efecb85fe748208cbaa4"
+    },
+    {
+      "artifact_key": "revenue_decomposition_channel_csv",
+      "file": "revenue_decomposition_channel.csv",
+      "bytes": 340,
+      "sha256": "866ddabc7e656a9db3bfd79d69a7f4e8b2cefe871fa78166a1e0911d5a4b501e"
+    },
+    {
+      "artifact_key": "revenue_decomposition_course_group_csv",
+      "file": "revenue_decomposition_course_group.csv",
+      "bytes": 412,
+      "sha256": "554c59cd2dd0da2d481147613c5f24baf12fac1db2f196b06d2a664e708d9a5a"
+    },
+    {
+      "artifact_key": "revenue_decomposition_campus_csv",
+      "file": "revenue_decomposition_campus.csv",
+      "bytes": 2447,
+      "sha256": "ee136f163880dd0ac511284bb79e612132be2802196a77fdb44ff81e97b8188b"
+    },
+    {
+      "artifact_key": "revenue_decomposition_reconciliation_csv",
+      "file": "revenue_decomposition_reconciliation.csv",
+      "bytes": 1034,
+      "sha256": "4d80078dd13409f7c71a0c1b0eef341361b7465352dcca13281edae2a6924f29"
+    },
+    {
+      "artifact_key": "hypothesis_verification_json",
+      "file": "hypothesis_verification.json",
+      "bytes": 4881,
+      "sha256": "779cd65a2bb73edf9f0eef719f311e2ba34193f58fee6d2d21e9b85136e1872b"
+    },
+    {
+      "artifact_key": "hypothesis_testing_results_csv",
+      "file": "hypothesis_testing_results.csv",
+      "bytes": 4129,
+      "sha256": "6c4d63c4b6fc2a368a632350b7c4c08542188c045854198de3f8a0396185ed97"
+    },
+    {
+      "artifact_key": "channel_attendance_mix_json",
+      "file": "channel_attendance_mix.json",
+      "bytes": 4073,
+      "sha256": "7667fc356bb03e48b36dcb2cae4ecbd0d7ed3cccfa188865edf05976665e7925"
+    },
+    {
+      "artifact_key": "channel_participation_analysis_csv",
+      "file": "channel_participation_analysis.csv",
+      "bytes": 965,
+      "sha256": "e8fafaa7397fda98ceb42ccc6156bc00212b97637e06b1819bb6bd07d66f5c7d"
+    },
+    {
+      "artifact_key": "business_insights_csv",
+      "file": "business_insights.csv",
+      "bytes": 3173,
+      "sha256": "d490100c6b0176a774c2763615b08844f85fcbc6345b90a8019d342fb3a19429"
+    },
+    {
+      "artifact_key": "management_actions_csv",
+      "file": "management_actions.csv",
+      "bytes": 4189,
+      "sha256": "9f42fdbfe37cb6d70b96684bf47139481bfea8c1fcab2aa1426ba31cb2f3b27a"
+    },
+    {
+      "artifact_key": "task4_quality_checks_csv",
+      "file": "task4_quality_checks.csv",
+      "bytes": 853,
+      "sha256": "4b46aa5574576a62072511cd31ac47a814dc999237859bac61d481ae27bd7af3"
+    },
+    {
+      "artifact_key": "diagnosis_report_json",
+      "file": "diagnosis_report.json",
+      "bytes": 13248,
+      "sha256": "6d8b8f27b1c349bd9d4f0db19812f82d755efb2fce461002565bc28eeefbd921"
+    },
+    {
+      "artifact_key": "diagnosis_report_md",
+      "file": "diagnosis_report.md",
+      "bytes": 6322,
+      "sha256": "076798b7ad6ca60a661dc0dfa3241053129939d3d4fd12a4df2e0da4e4cd9702"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_01_kpi_q3_vs_q4.png",
+      "bytes": 184780,
+      "sha256": "1c6fe713cf08991f1d4ad72b28b214409ab3280f51eaccbf42d81dd375bfb869"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_02_decomp_channel.png",
+      "bytes": 121930,
+      "sha256": "9ce49a208c43378431837cc1fe474c1304caf49448959bc1aa3e13dbd8664221"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_03_decomp_course_group.png",
+      "bytes": 127748,
+      "sha256": "d20882de25477d850cb65350916fd1fd55e901f01892d6511bb44c73d6a39fab"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_04_channel_participation.png",
+      "bytes": 177456,
+      "sha256": "5f33ef04c264bb889cce6173ffee285106d32e9bd9a8384604cb90f15c81f474"
+    }
+  ]
+}

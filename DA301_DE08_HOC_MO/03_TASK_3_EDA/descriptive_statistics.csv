@@ -1,0 +1,12 @@
+﻿metric,value,unit,scope,note
+N (Số quan sát COMPLETED),39754.0,giao dịch,status = COMPLETED (2025),"Không bao gồm CANCELLED (3,127) và RETURNED (2,239)"
+Tổng doanh thu ghi nhận (SUM),465720850973.0,VNĐ,status = COMPLETED (2025),Khớp 100% kết quả đối soát Task 2
+Mean (Giá trị trung bình),11715068.95,VNĐ,status = COMPLETED (2025),"Cao hơn Median 1,620,368.95 VNĐ (+16.05%) do bị kéo bởi các đơn số lượng lớn"
+Median (Trung vị - P50),10094700.0,VNĐ,status = COMPLETED (2025),"Phản ánh mức doanh thu điển hình của 50% giao dịch trung tâm, ít nhạy với ngoại lai"
+Standard Deviation (ddof=1),16726674.96,VNĐ,status = COMPLETED (2025),"Độ lệch chuẩn mẫu (Sample SD, ddof=1, chia cho N-1); CV = 142.78% cho thấy mức phân tán rất rộng"
+Minimum (Nhỏ nhất),1507650.0,VNĐ,status = COMPLETED (2025),Giao dịch đăng ký hoàn tất có giá trị học phí thấp nhất
+P25 (Phân vị 25%),5571750.0,VNĐ,status = COMPLETED (2025),25% giao dịch hoàn tất có doanh thu <= mức này
+P75 (Phân vị 75%),15170800.0,VNĐ,status = COMPLETED (2025),75% giao dịch hoàn tất có doanh thu <= mức này
+IQR (P75 - P25),9599050.0,VNĐ,status = COMPLETED (2025),Độ trải giữa của 50% giao dịch trung tâm (ổn định hơn SD khi phân phối lệch phải mạnh)
+Maximum (Lớn nhất),721505400.0,VNĐ,status = COMPLETED (2025),"Giao dịch ngoại lai hợp lệ có giá trị lớn nhất (giữ nguyên, không xóa)"
+Skewness (Độ lệch),23.288,không đơn vị,status = COMPLETED (2025),Lệch phải rất mạnh (> 1); không giả định phân phối chuẩn

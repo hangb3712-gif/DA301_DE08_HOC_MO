@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_03_KPI Input Schema",
+  "type": "object",
+  "required": ["run_id", "integrated_csv_path", "targets_csv_path", "context_csv_path", "output_dir"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "integrated_csv_path": { "type": "string" },
+    "targets_csv_path": { "type": "string" },
+    "context_csv_path": { "type": "string" },
+    "output_dir": { "type": "string" },
+    "compare_periods": {
+      "type": "object",
+      "default": { "base": "2025-Q3", "current": "2025-Q4" },
+      "properties": {
+        "base": { "type": "string" },
+        "current": { "type": "string" }
+      }
+    }
+  }
+}

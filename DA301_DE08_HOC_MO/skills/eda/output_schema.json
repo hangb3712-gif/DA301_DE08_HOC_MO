@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_02_EDA Output Schema",
+  "type": "object",
+  "required": ["skill_id", "run_id", "status", "artifacts", "validation"],
+  "properties": {
+    "skill_id": { "type": "string", "const": "SKL_02_EDA" },
+    "run_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["SUCCESS", "FAILED"] },
+    "artifacts": {
+      "type": "object",
+      "required": ["summary_stats_json", "correlation_json", "outliers_json", "hypotheses_json", "charts"],
+      "properties": {
+        "summary_stats_json": { "type": "string" },
+        "correlation_json": { "type": "string" },
+        "outliers_json": { "type": "string" },
+        "hypotheses_json": { "type": "string" },
+        "charts": { "type": "array", "minItems": 4, "items": { "type": "string" } }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["completed_count", "std_ddof", "corr_valid_pairs", "charts_count", "hypotheses_count"],
+      "properties": {
+        "completed_count": { "type": "integer" },
+        "std_ddof": { "type": "integer", "enum": [0, 1] },
+        "corr_valid_pairs": { "type": "integer" },
+        "charts_count": { "type": "integer", "minimum": 4 },
+        "hypotheses_count": { "type": "integer", "minimum": 2 }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  }
+}

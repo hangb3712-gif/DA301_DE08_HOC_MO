@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-04T11:58:20.642037+00:00", "run_id": "tc08_missing_col", "event_type": "PIPELINE_START", "run_mode": "historical_2025", "resume_from": null}
+{"timestamp": "2026-12-04T11:58:20.954802+00:00", "run_id": "tc08_missing_col", "event_type": "SKILL_RESULT", "skill_id": "SKL_01_DATA_PREP", "status": "HALTED_CHECKPOINT", "duration_ms": 313}

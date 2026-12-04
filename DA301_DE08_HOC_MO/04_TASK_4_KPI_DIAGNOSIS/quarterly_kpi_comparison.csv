@@ -1,0 +1,9 @@
+﻿kpi_name,unit,q3_2025,q4_2025,abs_change_q4_minus_q3,pct_change_pct,note
+KPI 1 – Tổng doanh thu (Revenue),VNĐ,117288398340.0,119605144870.0,2316746530.0,1.98,"Doanh thu Q4 tăng +2,32 tỷ VNĐ (+1,98%) so với Q3 dù số giao dịch COMPLETED giảm."
+KPI 2 – Tổng lợi nhuận gộp (Gross Profit),VNĐ,53025851400.0,48663318810.0,-4362532590.0,-8.23,"Lợi nhuận gộp Q4 GIẢM mạnh -4,36 tỷ VNĐ (-8,23%) ngược chiều với tăng trưởng doanh thu."
+KPI 3 – Biên lợi nhuận gộp (Gross Margin),%,45.2098,40.6866,-4.5232,-10.0,"Biên lợi nhuận gộp giảm sâu -4,52 điểm % từ 45,21% (Q3) xuống 40,69% (Q4), cảnh báo suy giảm hiệu quả biên."
+KPI 4 – Giá trị giao dịch hoàn tất bình quân (AOV),VNĐ/giao dịch,11592053.6,12218321.06,626267.46,5.4,"AOV tăng +626.267 VNĐ/giao dịch (+5,40%), là động lực chính bù đắp việc giảm 329 giao dịch COMPLETED ở Q4."
+KPI 5 – Tỷ lệ hoàn thành chỉ tiêu (Target Completion Rate),%,95.8719,96.7652,0.8933,0.93,"Tỷ lệ hoàn thành chỉ tiêu cải thiện +0,90 điểm % (95,87% -> 96,77%) nhưng cả hai quý đều chưa đạt 100% kế hoạch."
+KPI riêng Mục 5 – Tỷ lệ tham gia bình quân (Average Attendance Rate),%,62.5241,62.6229,0.0988,0.16,"Ổn định quanh 62,5%–62,6% (+0,10 đpt Q4 vs Q3); chỉ phản ánh tỷ lệ tham gia ghi nhận, KHÔNG phản ánh chất lượng giảng dạy."
+Số lượt đăng ký hoàn tất (Completed Enrollments),lượt đăng ký,10118.0,9789.0,-329.0,-3.25,"Số lượt đăng ký COMPLETED giảm -329 lượt (-3,25%) từ Q3 sang Q4."
+Điểm tương tác sự kiện bình quân (Mean of event_score_mean trên COMPLETED có sự kiện),điểm mã hóa (1–5),2.9985,3.0018,0.0033,0.11,"Tính trên 29,688 giao dịch COMPLETED có sự kiện; event_score KHÔNG phải điểm học tập."

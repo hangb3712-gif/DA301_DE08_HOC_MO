@@ -1,0 +1,4 @@
+﻿check_name,actual_value,threshold_condition,result,next_action
+Revenue decomposition reconciliation (all 5 dimensions),"All 5 dimensions sum to exact delta = +2,316,746,530 VND (diff = 0)",abs(sum_delta - total_delta) == 0 per dimension; no cross-dimension summing,CONTINUE,Proceed to hypothesis testing & insights
+"Hypothesis testing & statistical rigor (H1, H2, H3)",H1 p=0.1731 (NS); H2 partial F p=0.3967 (NS); H3 Welch t p=0.0125 (Sig),"Report exact p-values, effect sizes, assumptions; no false significance",WARN,Explicitly note H1 & H2 are non-significant and avoid causal/teaching-quality claims
+Scope guardrail (no teaching quality / learning outcome claims),Verified across 3 insights & 2 management actions,Zero claims on teaching quality or learning outcomes,CONTINUE,Checkpoint 3 APPROVED for report generation & Website publishing

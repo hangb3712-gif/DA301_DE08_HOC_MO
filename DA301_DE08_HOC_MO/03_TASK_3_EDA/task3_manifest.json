@@ -1,0 +1,115 @@
+{
+  "task": "Task 3 - EDA & Hypothesis Formation (Ly)",
+  "run_id": "task3_eda_2025",
+  "generated_at_utc": "2026-12-04T11:35:15.317628+00:00",
+  "python_version": "3.12.13",
+  "libraries": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "input_file": "C:\\Users\\ad\\Bài Giữa môn_Nhóm 6_DA301\\DA301_DE08_HOC_MO\\data\\processed\\integrated_transactions.csv",
+  "input_sha256": "832596ad2333b6a5835661074a0cc9314744fe4ac46f40336b70451f0b167562",
+  "input_total_rows": 45120,
+  "validation": {
+    "completed_count": 39754,
+    "std_ddof": 1,
+    "corr_valid_pairs": 39754,
+    "charts_count": 4,
+    "hypotheses_count": 3
+  },
+  "duration_ms": 2321,
+  "status": "SUCCESS",
+  "artifacts": [
+    {
+      "artifact_key": "summary_stats_json",
+      "file": "eda_summary_stats.json",
+      "bytes": 443,
+      "sha256": "85206f93ab5bc9cd61d44b01c56c3a7b716f5c189d41170f95f6c3d70720fa54"
+    },
+    {
+      "artifact_key": "descriptive_statistics_csv",
+      "file": "descriptive_statistics.csv",
+      "bytes": 1692,
+      "sha256": "e6ecf427a61e396e2ed80bb293842277655ec7844242df304e5583504254aecb"
+    },
+    {
+      "artifact_key": "correlation_json",
+      "file": "eda_correlation.json",
+      "bytes": 1675,
+      "sha256": "aca0d6f8fe58f1fee1bae60bb53ec210e8b40fcf55662529c30c8ed89dbe656f"
+    },
+    {
+      "artifact_key": "correlation_analysis_csv",
+      "file": "correlation_analysis.csv",
+      "bytes": 1582,
+      "sha256": "53b7d7153eb156747460f7344f84f6da474d7fb1a8a5dfc231c033328a684f88"
+    },
+    {
+      "artifact_key": "outliers_json",
+      "file": "eda_outliers.json",
+      "bytes": 5296,
+      "sha256": "e6347bc4d5477474bbf0ec3e9e1524d4d5563860eef352a0f2c2aaedc5fcab7c"
+    },
+    {
+      "artifact_key": "outlier_analysis_csv",
+      "file": "outlier_analysis.csv",
+      "bytes": 2778,
+      "sha256": "b1d88f57aa13cb1f8801db6cb1027a8d255645d61261a1489f6cac22cc067639"
+    },
+    {
+      "artifact_key": "hypotheses_json",
+      "file": "hypotheses.json",
+      "bytes": 6822,
+      "sha256": "9a45b7d41a0a9e35cdf92d192af47aecd0fcf7c2ac9d7ad2688e7cbb8e7e4ca4"
+    },
+    {
+      "artifact_key": "hypotheses_register_csv",
+      "file": "hypotheses_register.csv",
+      "bytes": 5930,
+      "sha256": "affa7524c6163c1df0dedf06634f2dad5e6ef795440378f5ad45ddef2e31870b"
+    },
+    {
+      "artifact_key": "monthly_revenue_eda_csv",
+      "file": "monthly_revenue_eda.csv",
+      "bytes": 1748,
+      "sha256": "602c9ce24a53dc3b6e2605fab6a2739a958c446d9f111530f72c60e9b79322a8"
+    },
+    {
+      "artifact_key": "group_comparison_csv",
+      "file": "group_comparison.csv",
+      "bytes": 1722,
+      "sha256": "7ea53eb58d84d83639bcaaebb44577de03049824b1840337f511d6b930bd48aa"
+    },
+    {
+      "artifact_key": "eda_quality_checks_csv",
+      "file": "eda_quality_checks.csv",
+      "bytes": 939,
+      "sha256": "f141d1ec502947dc257ca303c438be871dffd2de204be4a5b74dff77e6ddd70a"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_01_revenue_distribution.png",
+      "bytes": 258612,
+      "sha256": "862a4d243f9593e3bfce133982ca0fab9fb4516e17ac33b788abf4f2ae2735a2"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_02_monthly_revenue_trend.png",
+      "bytes": 253460,
+      "sha256": "e011a8a656db14c9e75ef8058908203790b65056fe3320a3c187cd00b709125f"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_03_group_comparison.png",
+      "bytes": 232065,
+      "sha256": "9547d254c29b20345f50e3c181c54b587a362ce295e064132e022640c5678344"
+    },
+    {
+      "artifact_key": "charts",
+      "file": "charts\\chart_04_discount_vs_attendance.png",
+      "bytes": 398036,
+      "sha256": "db5aa1351948d591d39d1058e04105ad832567f8ea7ab81d0d70f00335869821"
+    }
+  ]
+}

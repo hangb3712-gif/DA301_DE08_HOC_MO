@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_04_DIAGNOSIS Output Schema",
+  "type": "object",
+  "required": ["skill_id", "run_id", "status", "artifacts", "reconciliation", "checkpoint_3_ready"],
+  "properties": {
+    "skill_id": { "type": "string", "const": "SKL_04_DIAGNOSIS" },
+    "run_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["SUCCESS", "HALTED_CHECKPOINT", "FAILED"] },
+    "artifacts": {
+      "type": "object",
+      "required": ["revenue_decomposition_json", "hypothesis_verification_json", "channel_attendance_mix_json", "diagnosis_report_json", "diagnosis_report_md"],
+      "properties": {
+        "revenue_decomposition_json": { "type": "string" },
+        "hypothesis_verification_json": { "type": "string" },
+        "channel_attendance_mix_json": { "type": "string" },
+        "diagnosis_report_json": { "type": "string" },
+        "diagnosis_report_md": { "type": "string" }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": ["all_dimensions_reconciled", "cross_dimension_not_summed", "scope_guardrail_passed"],
+      "properties": {
+        "all_dimensions_reconciled": { "type": "boolean" },
+        "cross_dimension_not_summed": { "type": "boolean" },
+        "scope_guardrail_passed": { "type": "boolean" }
+      }
+    },
+    "checkpoint_3_ready": { "type": "boolean" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  }
+}

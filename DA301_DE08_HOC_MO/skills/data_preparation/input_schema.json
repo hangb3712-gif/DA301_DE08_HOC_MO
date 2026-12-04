@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_01_DATA_PREP Input Schema",
+  "type": "object",
+  "required": ["run_id", "raw_dir", "schema_mapping_path", "output_dir", "run_mode"],
+  "properties": {
+    "run_id": { "type": "string", "description": "Mã định danh duy nhất của lần chạy pipeline" },
+    "raw_dir": { "type": "string", "description": "Thư mục chứa tệp CSV gốc (chỉ đọc, không ghi đè)" },
+    "schema_mapping_path": { "type": "string", "description": "Đường dẫn tệp schema_mapping.json" },
+    "manifest_path": { "type": ["string", "null"], "description": "Đường dẫn manifest.json để kiểm tra SHA-256 và số dòng vật lý" },
+    "output_dir": { "type": "string", "description": "Thư mục đầu ra cho clean.csv, quarantine.csv, duplicates.csv, integrated.csv" },
+    "run_mode": { "type": "string", "enum": ["historical_2025", "replay_test"], "default": "historical_2025" },
+    "replay_file": { "type": ["string", "null"], "description": "Đường dẫn replay_batch.csv khi run_mode = replay_test" },
+    "strict_conflict_policy": { "type": "string", "enum": ["halt", "quarantine_group"], "default": "halt" },
+    "human_override_approved": { "type": "boolean", "default": false }
+  }
+}

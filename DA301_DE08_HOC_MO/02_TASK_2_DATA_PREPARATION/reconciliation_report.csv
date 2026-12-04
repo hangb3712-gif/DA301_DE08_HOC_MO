@@ -1,0 +1,13 @@
+﻿metric,value,unit,status
+raw_rows_source_A.csv,24000,rows,INFO
+raw_rows_source_B.csv,24480,rows,INFO
+total_raw_rows,48480,rows,INFO
+clean_rows,45120,rows,INFO
+quarantine_rows,2880,rows,INFO
+duplicate_rows,480,rows,INFO
+classified_total_rows,48480,rows,INFO
+row_reconciliation_diff,0,rows,PASS
+clean_total_revenue_vnd,465720850973,VND,INFO
+integrated_total_revenue_vnd,465720850973,VND,PASS
+monthly_campus_total_revenue_vnd,465720850973,VND,PASS
+revenue_reconciliation_diff_vnd,0,VND,PASS

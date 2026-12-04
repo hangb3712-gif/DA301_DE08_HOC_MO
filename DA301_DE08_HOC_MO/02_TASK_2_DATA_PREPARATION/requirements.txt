@@ -1,0 +1,5 @@
+# Thư viện Python cho Task 2 – Data Preparation (Duy)
+pandas>=2.1.0
+numpy>=1.26.0
+python-docx>=1.1.0
+openpyxl>=3.1.2

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_03_KPI Output Schema",
+  "type": "object",
+  "required": ["skill_id", "run_id", "status", "artifacts", "reconciliation"],
+  "properties": {
+    "skill_id": { "type": "string", "const": "SKL_03_KPI" },
+    "run_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["SUCCESS", "FAILED"] },
+    "artifacts": {
+      "type": "object",
+      "required": ["kpi_overall_json", "kpi_monthly_campus_csv", "kpi_q3_vs_q4_json", "kpi_attendance_by_category_csv"],
+      "properties": {
+        "kpi_overall_json": { "type": "string" },
+        "kpi_monthly_campus_csv": { "type": "string" },
+        "kpi_q3_vs_q4_json": { "type": "string" },
+        "kpi_attendance_by_category_csv": { "type": "string" }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": ["revenue_preserved", "tx_count_preserved", "target_not_multiplied"],
+      "properties": {
+        "revenue_preserved": { "type": "boolean" },
+        "tx_count_preserved": { "type": "boolean" },
+        "target_not_multiplied": { "type": "boolean" }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  }
+}

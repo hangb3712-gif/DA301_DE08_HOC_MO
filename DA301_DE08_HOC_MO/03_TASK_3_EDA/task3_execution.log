@@ -1,0 +1,2 @@
+2026-12-04 18:35:13,022 | INFO | === START SKL_02_EDA | run_id=task3_eda_2025 | input=C:\Users\ad\Bài Giữa môn_Nhóm 6_DA301\DA301_DE08_HOC_MO\data\processed\integrated_transactions.csv ===
+2026-12-04 18:35:14,900 | INFO | === COMPLETED SKL_02_EDA in 1876 ms | COMPLETED=39754 | charts=4 | hypotheses=3 ===

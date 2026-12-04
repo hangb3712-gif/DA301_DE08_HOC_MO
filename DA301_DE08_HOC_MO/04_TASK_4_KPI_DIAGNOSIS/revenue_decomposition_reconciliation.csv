@@ -1,0 +1,6 @@
+﻿dimension,groups_count,sum_q3_vnd,sum_q4_vnd,sum_delta_vnd,overall_delta_vnd,diff_vnd,reconciled,note
+channel,3,117288398340,119605144870,2316746530,2316746530,0,True,"Khớp tuyệt đối 0 VNĐ (đối soát độc lập từng chiều, KHÔNG cộng chéo các chiều)"
+category (course_group),4,117288398340,119605144870,2316746530,2316746530,0,True,"Khớp tuyệt đối 0 VNĐ (đối soát độc lập từng chiều, KHÔNG cộng chéo các chiều)"
+campus_id (30 cơ sở),30,117288398340,119605144870,2316746530,2316746530,0,True,"Khớp tuyệt đối 0 VNĐ (đối soát độc lập từng chiều, KHÔNG cộng chéo các chiều)"
+region (3 vùng),3,117288398340,119605144870,2316746530,2316746530,0,True,"Khớp tuyệt đối 0 VNĐ (đối soát độc lập từng chiều, KHÔNG cộng chéo các chiều)"
+segment (3 phân khúc),3,117288398340,119605144870,2316746530,2316746530,0,True,"Khớp tuyệt đối 0 VNĐ (đối soát độc lập từng chiều, KHÔNG cộng chéo các chiều)"

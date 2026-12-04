@@ -1,0 +1,17 @@
+2026-12-04 15:37:57,511 | INFO | ===== START SKL_01_DATA_PREP v2.0.0 | run_id=task2_20261204_153757 | mode=historical_2025 | raw_dir=C:\Users\ad\Bài Giữa môn_Nhóm 6_DA301
+2026-12-04 15:37:57,662 | INFO | CP1 CONTINUE | files=8 | warnings=0
+2026-12-04 15:37:57,752 | INFO | Đọc giao dịch thô: {'source_A.csv': 24000, 'source_B.csv': 24480} | tổng=48480
+2026-12-04 15:38:01,890 | INFO | Phân loại: raw=48480 clean=45120 quarantine=2880 duplicates=480 | balance=True disjoint=True
+2026-12-04 15:38:04,224 | INFO | JOIN units.csv: rows 45120->45120, revenue 465720850973->465720850973, unmatched=0, passed=True
+2026-12-04 15:38:04,251 | INFO | JOIN items.csv: rows 45120->45120, revenue 465720850973->465720850973, unmatched=0, passed=True
+2026-12-04 15:38:04,274 | INFO | JOIN parties.csv: rows 45120->45120, revenue 465720850973->465720850973, unmatched=0, passed=True
+2026-12-04 15:38:04,373 | INFO | JOIN events_aggregated: rows 45120->45120, revenue 465720850973->465720850973, unmatched=11412, passed=True
+2026-12-04 15:38:06,734 | INFO | ===== SUCCESS | clean=45120 quarantine=2880 duplicates=480 | revenue=465720850973
+2026-12-04 15:42:29,803 | INFO | === START SKL_01_DATA_PREP | run_id=task2_historical_2025 | mode=historical_2025 ===
+2026-12-04 15:42:29,813 | INFO | Manifest SHA-256 verified for 9 files.
+2026-12-04 15:42:29,903 | INFO | CHECKPOINT 1 PASSED: {'source_A.csv': 24000, 'source_B.csv': 24480}
+2026-12-04 15:43:06,974 | INFO | === START SKL_01_DATA_PREP | run_id=task2_historical_2025 | mode=historical_2025 ===
+2026-12-04 15:43:06,985 | INFO | Manifest SHA-256 verified for 9 files.
+2026-12-04 15:43:07,068 | INFO | CHECKPOINT 1 PASSED: {'source_A.csv': 24000, 'source_B.csv': 24480}
+2026-12-04 15:43:11,639 | INFO | Partition complete: raw=48480, clean=45120, quarantine=2880, duplicates=480, diff=0
+2026-12-04 15:43:15,894 | INFO | === COMPLETED SKL_01_DATA_PREP in 8918 ms | clean=45120 | rev=465720850973 VND ===

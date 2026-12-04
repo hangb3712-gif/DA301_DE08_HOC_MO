@@ -1,0 +1,106 @@
+{
+  "task": "Task 2 - Data Preparation (Duy)",
+  "run_id": "task2_historical_2025",
+  "generated_at_utc": "2026-12-04T08:43:16.823617+00:00",
+  "raw_dir_used": "C:\\Users\\ad\\Bài Giữa môn_Nhóm 6_DA301",
+  "status": "SUCCESS",
+  "duration_ms": 9851,
+  "reconciliation": {
+    "raw_rows": 48480,
+    "clean_rows": 45120,
+    "quarantine_rows": 2880,
+    "duplicate_rows": 480,
+    "row_balance_ok": true,
+    "join_row_preserved": true,
+    "join_revenue_preserved": true,
+    "conflicting_duplicate_groups": 0,
+    "clean_total_revenue_vnd": 465720850973,
+    "clean_total_gross_profit_vnd": 205306047493
+  },
+  "artifacts": [
+    {
+      "artifact_key": "clean_csv",
+      "file": "clean.csv",
+      "bytes": 7616462,
+      "rows": 45120,
+      "sha256": "7a272a2415179e8a770c5f44e0628e16dc93907aa13984d6f0009fef6a6345ee"
+    },
+    {
+      "artifact_key": "integrated_csv",
+      "file": "integrated_transactions.csv",
+      "bytes": 11434171,
+      "rows": 45120,
+      "sha256": "832596ad2333b6a5835661074a0cc9314744fe4ac46f40336b70451f0b167562"
+    },
+    {
+      "artifact_key": "quarantine_csv",
+      "file": "quarantine.csv",
+      "bytes": 408184,
+      "rows": 2880,
+      "sha256": "59de3ffe73cd78b33dd31c175dcb4521fdb97f10d13dd0f3b0b5a21c6c05d405"
+    },
+    {
+      "artifact_key": "duplicates_csv",
+      "file": "duplicates.csv",
+      "bytes": 72675,
+      "rows": 480,
+      "sha256": "10e4815db6eea05de525d495dee60ba7527b135b090c024b727b33139b958aa8"
+    },
+    {
+      "artifact_key": "events_aggregated_csv",
+      "file": "events_aggregated.csv",
+      "bytes": 1475961,
+      "rows": 35897,
+      "sha256": "403ab6baac8899bf8bd1841490a39f2af813d8e6229bad4529b577c135d7c097"
+    },
+    {
+      "artifact_key": "monthly_campus_summary_csv",
+      "file": "monthly_campus_summary.csv",
+      "bytes": 61821,
+      "rows": 360,
+      "sha256": "735e7b1e647c56ab56070b2f059e5f3fef240883d4fe054386e4a2c826f496b7"
+    },
+    {
+      "artifact_key": "quality_report_json",
+      "file": "data_quality_report.json",
+      "bytes": 5449,
+      "rows": null,
+      "sha256": "eff44c366a7e1a280f6e5a53dda327e5c2259973b7b23e55c6cb945a88e30af5"
+    },
+    {
+      "artifact_key": "data_quality_before_csv",
+      "file": "data_quality_before.csv",
+      "bytes": 2865,
+      "rows": 46,
+      "sha256": "99c1b448d30188e5b8068b1f8420e3aeff4ff4f9fdfa3e81af0501380d185e41"
+    },
+    {
+      "artifact_key": "data_quality_after_csv",
+      "file": "data_quality_after.csv",
+      "bytes": 2095,
+      "rows": 33,
+      "sha256": "f33b2b6135c4f8226645f99403865c8fa4228dc37db974f99e387e227827320b"
+    },
+    {
+      "artifact_key": "reconciliation_report_csv",
+      "file": "reconciliation_report.csv",
+      "bytes": 504,
+      "rows": 12,
+      "sha256": "a8c850519e4d8e36737c535a29350ef01ac92b2ad8cb16c6d27adba3b0f91b99"
+    },
+    {
+      "artifact_key": "join_validation_report_csv",
+      "file": "join_validation_report.csv",
+      "bytes": 682,
+      "rows": 5,
+      "sha256": "9d2c14a768777bd6b7a6a1f26635be8c2ec47a4c56e3e6f4f458a0fda4994dd6"
+    },
+    {
+      "artifact_key": "outlier_review_csv",
+      "file": "outlier_review.csv",
+      "bytes": 118007,
+      "rows": 257,
+      "sha256": "e643684e0a44ae6c3457ed52d0d9a7b56db3b591eebcfdd892888e6601984642"
+    }
+  ]
+}

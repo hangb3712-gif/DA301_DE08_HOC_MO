@@ -1,0 +1,6 @@
+﻿join_step,rows_before,rows_after,unique_record_id_before,unique_record_id_after,revenue_before_vnd,revenue_after_vnd,unmatched_keys,validation_passed
+clean LEFT JOIN units (campus_id),45120,45120,45120,45120,465720850973,465720850973,0,True
+integrated LEFT JOIN items (course_id),45120,45120,45120,45120,465720850973,465720850973,0,True
+integrated LEFT JOIN parties (learner_id),45120,45120,45120,45120,465720850973,465720850973,0,True
+integrated LEFT JOIN events_aggregated (record_id),45120,45120,45120,45120,465720850973,465720850973,11412,True
+"monthly_campus_summary LEFT JOIN targets & context (month, campus_id)",360,360,45120,45120,465720850973,465720850973,0,True

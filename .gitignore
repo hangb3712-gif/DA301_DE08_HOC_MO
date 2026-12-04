@@ -1,0 +1,21 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Temporary web runs & uploads (generated at runtime)
+DA301_DE08_HOC_MO/data/outputs/web_runs/
+DA301_DE08_HOC_MO/data/outputs/web_uploads/
+DA301_DE08_HOC_MO/05_TASK_5_TESTING_DEPLOYMENT/_tmp_err/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+.vscode/
+.idea/

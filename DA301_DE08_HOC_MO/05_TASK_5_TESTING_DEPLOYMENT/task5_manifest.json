@@ -1,0 +1,119 @@
+{
+  "task": "Task 5 - Testing, Integration, Packaging & Deployment (Vi)",
+  "generated_at_utc": "2026-12-04T12:01:57.420566+00:00",
+  "python_version": "3.12.13",
+  "libraries": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2"
+  },
+  "online_deployment_status": "PACKAGED_AND_LOCAL_VERIFIED_PENDING_PUBLIC_CLOUD_DEPLOY",
+  "artifacts_count": 21,
+  "artifacts": [
+    {
+      "file": "__pycache__/independent_kpi_validator.cpython-312.pyc",
+      "bytes": 8560,
+      "sha256": "edaa25192131d1afe459e1e2a3c725f1c90be36add80e9429b75da6519cbf11c"
+    },
+    {
+      "file": "bug_fix_log.csv",
+      "bytes": 3134,
+      "sha256": "67ad63605fc2d200f2b7b874629d85d7059553556e09ecdd101dccf1c9cf4a0d"
+    },
+    {
+      "file": "deployment_test_results.csv",
+      "bytes": 1465,
+      "sha256": "794174abbc8b11f8bc1f2edc6bcf9dd9166f9b3c8c10c25eecf03c039b3b73b7"
+    },
+    {
+      "file": "evidence/tc07_replay_evidence.json",
+      "bytes": 1019,
+      "sha256": "3b071f8e3e4886a8139d05a021d889c997526bcff92bbf432de81e8595699b86"
+    },
+    {
+      "file": "evidence/tc08_missing_col_evidence.json",
+      "bytes": 475,
+      "sha256": "a1a764f4c877cac5a92082fc3c89b62aec156ef711d010affc27ceef1c1d70fe"
+    },
+    {
+      "file": "evidence/web_api_test_evidence.json",
+      "bytes": 2167,
+      "sha256": "5b740e3cd85721809e88c2c0a3f1da1ab0018a1662f0c0b603ddaee8611ef740"
+    },
+    {
+      "file": "generate_task5_reports.py",
+      "bytes": 16841,
+      "sha256": "57dc549c33d37df2317174487890c6c235a7141e0522d68ef770514615f27e73"
+    },
+    {
+      "file": "hitl_test_results.csv",
+      "bytes": 2242,
+      "sha256": "8857dba5e0f7bcd81821799647c6c6c8c5048d34fe0298a653fac9ca5eb1e7ee"
+    },
+    {
+      "file": "independent_kpi_validation.csv",
+      "bytes": 1081,
+      "sha256": "cce8c3078976d8173ff0d18eb1a94fac9b2c8ef3e7702fc468d1984dc3c83948"
+    },
+    {
+      "file": "independent_kpi_validator.py",
+      "bytes": 6846,
+      "sha256": "c6e25804e0bef744d114ff5f9c2fe3e0edba6ec9c54bf74e7a49d509ca07fb79"
+    },
+    {
+      "file": "performance_comparison.csv",
+      "bytes": 598,
+      "sha256": "f9506fba3bb344769bb079dedac901fd0161371998c7951e693232f3c10cc4c5"
+    },
+    {
+      "file": "replay_idempotency_test.csv",
+      "bytes": 483,
+      "sha256": "dc0d060421adb585de6477c038a5af35f6edb1a262b75f4aea604db3c9543dae"
+    },
+    {
+      "file": "run_task5_tests.py",
+      "bytes": 32838,
+      "sha256": "a978043a3e3910b0bcb9ae0309d5d9578ce07863b44419226128f8038fb2f9ef"
+    },
+    {
+      "file": "Task5_Checklist.xlsx",
+      "bytes": 6602,
+      "sha256": "30eba09238119f37ef42ddf9c087758188a2eddf71afd2b8ba4b9a760f56a0c5"
+    },
+    {
+      "file": "task5_quality_checks.csv",
+      "bytes": 355,
+      "sha256": "82cc6638ff4c28ffad08c63c629b0336485924ebfc27ded04616e13079e9b966"
+    },
+    {
+      "file": "Task5_Testing_Deployment_Report.docx",
+      "bytes": 44832,
+      "sha256": "32e597d8127190b656896e68091d9c00e0e5c6391cae3a6fa115712610b4f002"
+    },
+    {
+      "file": "test_cases_results.csv",
+      "bytes": 3183,
+      "sha256": "c02e75f539874e775d7c6db9c53063786af894188c669ae132c0f0308e4022ad"
+    },
+    {
+      "file": "test_execution.log",
+      "bytes": 705,
+      "sha256": "47fb40485ed0eb4772a53df1426e3eda79fb664e21c9c5da3c321bf05b508289"
+    },
+    {
+      "file": "test_web_live.py",
+      "bytes": 6209,
+      "sha256": "65fb7121da895e18a1f3389848568ab72b0e430251fbaf7e8201af68c86b6a90"
+    },
+    {
+      "file": "tests/independent_kpi_validator.py",
+      "bytes": 6846,
+      "sha256": "c6e25804e0bef744d114ff5f9c2fe3e0edba6ec9c54bf74e7a49d509ca07fb79"
+    },
+    {
+      "file": "tests/test_agent_suite.py",
+      "bytes": 32838,
+      "sha256": "a978043a3e3910b0bcb9ae0309d5d9578ce07863b44419226128f8038fb2f9ef"
+    }
+  ]
+}

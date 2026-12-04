@@ -1,0 +1,74 @@
+[
+  {
+    "kpi_name": "KPI 1 – Tổng doanh thu (Revenue)",
+    "unit": "VNĐ",
+    "q3_2025": 117288398340.0,
+    "q4_2025": 119605144870.0,
+    "abs_change_q4_minus_q3": 2316746530.0,
+    "pct_change_pct": 1.98,
+    "note": "Doanh thu Q4 tăng +2,32 tỷ VNĐ (+1,98%) so với Q3 dù số giao dịch COMPLETED giảm."
+  },
+  {
+    "kpi_name": "KPI 2 – Tổng lợi nhuận gộp (Gross Profit)",
+    "unit": "VNĐ",
+    "q3_2025": 53025851400.0,
+    "q4_2025": 48663318810.0,
+    "abs_change_q4_minus_q3": -4362532590.0,
+    "pct_change_pct": -8.23,
+    "note": "Lợi nhuận gộp Q4 GIẢM mạnh -4,36 tỷ VNĐ (-8,23%) ngược chiều với tăng trưởng doanh thu."
+  },
+  {
+    "kpi_name": "KPI 3 – Biên lợi nhuận gộp (Gross Margin)",
+    "unit": "%",
+    "q3_2025": 45.2098,
+    "q4_2025": 40.6866,
+    "abs_change_q4_minus_q3": -4.5232,
+    "pct_change_pct": -10.0,
+    "note": "Biên lợi nhuận gộp giảm sâu -4,52 điểm % từ 45,21% (Q3) xuống 40,69% (Q4), cảnh báo suy giảm hiệu quả biên."
+  },
+  {
+    "kpi_name": "KPI 4 – Giá trị giao dịch hoàn tất bình quân (AOV)",
+    "unit": "VNĐ/giao dịch",
+    "q3_2025": 11592053.6,
+    "q4_2025": 12218321.06,
+    "abs_change_q4_minus_q3": 626267.46,
+    "pct_change_pct": 5.4,
+    "note": "AOV tăng +626.267 VNĐ/giao dịch (+5,40%), là động lực chính bù đắp việc giảm 329 giao dịch COMPLETED ở Q4."
+  },
+  {
+    "kpi_name": "KPI 5 – Tỷ lệ hoàn thành chỉ tiêu (Target Completion Rate)",
+    "unit": "%",
+    "q3_2025": 95.8719,
+    "q4_2025": 96.7652,
+    "abs_change_q4_minus_q3": 0.8933,
+    "pct_change_pct": 0.93,
+    "note": "Tỷ lệ hoàn thành chỉ tiêu cải thiện +0,90 điểm % (95,87% -> 96,77%) nhưng cả hai quý đều chưa đạt 100% kế hoạch."
+  },
+  {
+    "kpi_name": "KPI riêng Mục 5 – Tỷ lệ tham gia bình quân (Average Attendance Rate)",
+    "unit": "%",
+    "q3_2025": 62.5241,
+    "q4_2025": 62.6229,
+    "abs_change_q4_minus_q3": 0.0988,
+    "pct_change_pct": 0.16,
+    "note": "Ổn định quanh 62,5%–62,6% (+0,10 đpt Q4 vs Q3); chỉ phản ánh tỷ lệ tham gia ghi nhận, KHÔNG phản ánh chất lượng giảng dạy."
+  },
+  {
+    "kpi_name": "Số lượt đăng ký hoàn tất (Completed Enrollments)",
+    "unit": "lượt đăng ký",
+    "q3_2025": 10118.0,
+    "q4_2025": 9789.0,
+    "abs_change_q4_minus_q3": -329.0,
+    "pct_change_pct": -3.25,
+    "note": "Số lượt đăng ký COMPLETED giảm -329 lượt (-3,25%) từ Q3 sang Q4."
+  },
+  {
+    "kpi_name": "Điểm tương tác sự kiện bình quân (Mean of event_score_mean trên COMPLETED có sự kiện)",
+    "unit": "điểm mã hóa (1–5)",
+    "q3_2025": 2.9985,
+    "q4_2025": 3.0018,
+    "abs_change_q4_minus_q3": 0.0033,
+    "pct_change_pct": 0.11,
+    "note": "Tính trên 29,688 giao dịch COMPLETED có sự kiện; event_score KHÔNG phải điểm học tập."
+  }
+]

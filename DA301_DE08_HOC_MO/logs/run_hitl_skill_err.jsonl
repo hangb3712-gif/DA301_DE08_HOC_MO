@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-04T11:58:21.002137+00:00", "run_id": "hitl_skill_err", "event_type": "PIPELINE_START", "run_mode": "historical_2025", "resume_from": null}
+{"timestamp": "2026-12-04T11:58:21.004138+00:00", "run_id": "hitl_skill_err", "event_type": "SKILL_EXCEPTION", "skill_id": "SKL_01_DATA_PREP", "message": "ERR_SKILL_RUNTIME (SKL_01_DATA_PREP): RuntimeError: Simulated Skill failure for HITL test"}

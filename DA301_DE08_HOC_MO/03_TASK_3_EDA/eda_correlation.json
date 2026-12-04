@@ -1,0 +1,32 @@
+{
+  "variables": [
+    "discount_rate",
+    "attendance_pct"
+  ],
+  "scope": "status == COMPLETED",
+  "primary_method": "Spearman",
+  "selection_reason": "Chọn Spearman làm phương pháp chính vì discount_rate có phân phối lệch phải mạnh (skewness = 1.0317, nhiều bậc giá trị rời rạc theo chính sách ưu đãi) và tập dữ liệu có 257 ngoại lai hợp lệ; Spearman đánh giá mối liên hệ đơn điệu theo thứ hạng, không đòi hỏi phân phối chuẩn hai biến và ít chịu ảnh hưởng của ngoại lai. Pearson được tính song song để đối chiếu độ nhạy.",
+  "discount_rate_skewness": 1.0317,
+  "attendance_pct_skewness": -0.0018,
+  "n_valid_pairs": 39754,
+  "spearman": {
+    "rho": 0.006832,
+    "p_value": 0.173122,
+    "direction": "Đồng biến (dương)",
+    "strength": "Rất yếu / gần như không có tương quan tuyến tính-đơn điệu (không có ý nghĩa thống kê ở mức alpha = 0.05)"
+  },
+  "pearson": {
+    "r": 0.00711,
+    "p_value": 0.156289,
+    "direction": "Đồng biến (dương)",
+    "strength": "Rất yếu / gần như không có tương quan tuyến tính-đơn điệu (không có ý nghĩa thống kê ở mức alpha = 0.05)"
+  },
+  "sensitivity_without_outliers": {
+    "n_valid_pairs": 39506,
+    "spearman_rho": 0.006829,
+    "spearman_p": 0.174656,
+    "pearson_r": 0.007163,
+    "pearson_p": 0.154539
+  },
+  "limitation": "Hệ số tương quan chỉ đo mức độ đồng biến thiên quan sát được, KHÔNG chứng minh quan hệ nhân quả giữa giảm học phí và tỷ lệ tham gia học."
+}

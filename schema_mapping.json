@@ -1,0 +1,30 @@
+{
+  "source_A.csv": {
+    "record_id": "record_id",
+    "record_date": "record_date",
+    "campus_id": "campus_id",
+    "course_id": "course_id",
+    "learner_id": "learner_id",
+    "channel": "channel",
+    "quantity": "quantity",
+    "unit_price": "unit_price",
+    "unit_cost": "unit_cost",
+    "discount_rate": "discount_rate",
+    "status": "status",
+    "attendance_pct": "attendance_pct"
+  },
+  "source_B.csv": {
+    "src_record_id": "record_id",
+    "src_record_date": "record_date",
+    "src_campus_id": "campus_id",
+    "src_course_id": "course_id",
+    "src_learner_id": "learner_id",
+    "src_channel": "channel",
+    "src_quantity": "quantity",
+    "src_unit_price": "unit_price",
+    "src_unit_cost": "unit_cost",
+    "src_discount_rate": "discount_rate",
+    "src_status": "status",
+    "src_attendance_pct": "attendance_pct"
+  }
+}

@@ -1,0 +1,85 @@
+flowchart TD
+    %% ========================
+    %% DA301 DE 08 - TRUNG TAM DAO TAO HOC MO
+    %% DATA ANALYTICS AGENT ARCHITECTURE
+    %% ========================
+
+    subgraph INPUT["1. Data Input (Du lieu goc - Khong ghi de)"]
+        RAW_TX["source_A.csv (24,000 dong)<br/>source_B.csv (24,480 dong)<br/>Tong tho: 48,480 dong"]
+        RAW_DIM["Danh muc & Bo sung<br/>units (30) | items (120) | parties (6,000)<br/>targets (360) | context (360) | events (71,824)"]
+        RAW_META["Tai lieu & Cau hinh<br/>DATA_DICTIONARY.md<br/>schema_mapping.json | manifest.json"]
+        RAW_REPLAY["Lo kiem thu rieng<br/>replay_batch.csv (1,050 dong - 01/2026)<br/>Khong cong vao KPI 2025"]
+        USER_UI["Nguoi dung / Giang vien<br/>CLI hoac Website (Vercel)"]
+    end
+
+    ORCH["AGENT ORCHESTRATOR<br/>(agent/orchestrator/orchestrator.py)<br/>Dieu phoi tuan tu 4 Skills, quan ly trang thai & log JSONL"]
+
+    USER_UI -->|"Chon du lieu, ky phan tich, chieu phan ra"| ORCH
+    RAW_TX --> ORCH
+    RAW_DIM --> ORCH
+    RAW_META --> ORCH
+    RAW_REPLAY -.->|"Che do replay_test (ban sao trang thai)"| ORCH
+
+    %% STAGE 2 & CHECKPOINT 1
+    S2["2. Data Validation<br/>Kiem tra file, SHA-256, du 12 cot bat buoc,<br/>schema_mapping.json & khoa danh muc"]
+    CP1{"CHECKPOINT 1<br/>Truoc xu ly du lieu<br/>(Human-in-the-loop)"}
+    HALT1["DUNG BAT BUOC (HALT)<br/>Bao loi thieu cot / sai schema<br/>Giu nguyen ket qua hop le truoc do"]
+
+    ORCH --> S2
+    S2 --> CP1
+    CP1 -->|"Khong dat (thieu cot / hong file)"| HALT1
+    HALT1 -.->|"Nguoi dung sua file & chay lai"| USER_UI
+
+    %% STAGE 3 & 4 - SKILL 1
+    subgraph SKL1["SKILL 1: SKL_01_DATA_PREP (Task 2 - Duy)"]
+        S3["3. Data Preparation<br/>Chuan hoa ma/ngay/so, khu trung record_id,<br/>cach ly loi co dau vet, giu ngoai lai hop le"]
+        S4["4. Data Integration<br/>Tong hop events theo record_id (event_count, event_score_mean)<br/>Noi nhieu-mot voi units, items, parties -> integrated.csv"]
+        S3 --> S4
+    end
+
+    CP1 -->|"Dat (CONTINUE)"| S3
+
+    CP2{"CHECKPOINT 2<br/>Sau lam sach & hop nhat<br/>raw = clean + quarantine + dup?<br/>Khong xung dot ma? Khong phong join?"}
+    HALT2["DUNG DE CON NGUOI KIEM TRA<br/>Xuat bao cao xung dot / sai lech doi soat<br/>Khong tu chon du lieu"]
+
+    S4 --> CP2
+    CP2 -->|"Sai lech / Xung dot noi dung"| HALT2
+    HALT2 -.->|"Xac nhan / Xu ly thu cong"| USER_UI
+
+    %% STAGE 5 & 6 - SKILL 2 & SKILL 3
+    subgraph SKL2["SKILL 2: SKL_02_EDA (Task 3 - Ly)"]
+        S5["5. EDA<br/>Thong ke COMPLETED (mean, median, std ddof=1, P25/P75)<br/>>=4 bieu do | Tuong quan discount_rate & attendance_pct<br/>Kiem tra >=2 ngoai lai | De xuat 2 gia thuyet"]
+    end
+
+    subgraph SKL3["SKILL 3: SKL_03_KPI (Task 4 - Hang)"]
+        S6["6. KPI Calculation<br/>5 KPI chung + KPI rieng Muc 5 (Decimal ROUND_HALF_UP)<br/>Gop (month, campus_id) truoc khi noi targets & context<br/>So sanh Q3 vs Q4/2025 | Mau so 0 -> NA"]
+    end
+
+    CP2 -->|"Dat doi soat 100%"| S5
+    CP2 -->|"Dat doi soat 100%"| S6
+
+    %% STAGE 7 - SKILL 4
+    subgraph SKL4["SKILL 4: SKL_04_DIAGNOSIS (Task 4 - Hang)"]
+        S7["7. Business Diagnosis<br/>Phan ra bien dong doanh thu Q3-Q4 theo >=2 chieu<br/>Doi soat tung chieu voi tong | Kiem chung 2 gia thuyet<br/>So sanh attendance_pct theo kenh x category<br/>3 Insight co so lieu + 2 Hanh dong"]
+    end
+
+    S5 -->|"hypotheses.json & ngu canh EDA"| S7
+    S6 -->|"kpi_q3_vs_q4.json & kpi_monthly_campus.csv"| S7
+
+    %% STAGE 8 & CHECKPOINT 3
+    S8["8. Quality Assurance (Task 5 - Vi)<br/>8+ Test cases | Kiem tra doc lap >=3 KPI<br/>Thu replay_batch 2 lan | Kiem tra pham vi suy dien"]
+    CP3{"CHECKPOINT 3<br/>Truoc khi chap nhan bao cao<br/>KPI nhat quan? Tong dong gop khop?<br/>Gia thuyet co bang chung?"}
+    HALT3["DUNG & YEU CAU RA SOAT<br/>Khong xuat bao cao chinh thuc"]
+
+    S7 --> S8
+    S8 --> CP3
+    CP3 -->|"Khong dat"| HALT3
+    HALT3 -.->|"Sua loi & chay lai tu buoc phu hop"| ORCH
+
+    %% STAGE 9 & 10
+    S9["9. Reporting<br/>Tong hop bao cao chat luong, EDA, KPI,<br/>chan doan, 3 insight, 2 hanh dong & slide"]
+    S10["10. Output & Website Delivery<br/>Luu data/outputs/, logs/run_ID.jsonl<br/>Cung cap JSON/CSV/PNG truc tiep cho Website (Vercel)<br/>Single Source of Truth"]
+
+    CP3 -->|"Dat (APPROVED)"| S9
+    S9 --> S10
+    S10 -->|"Xem ket qua & tai file"| USER_UI

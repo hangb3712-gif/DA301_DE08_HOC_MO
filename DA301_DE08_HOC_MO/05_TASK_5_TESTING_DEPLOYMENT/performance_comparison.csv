@@ -1,0 +1,3 @@
+﻿run_number,start_utc,end_utc,status,total_duration_ms,skl01_data_prep_ms,skl02_eda_ms,skl03_kpi_ms,skl04_diagnosis_ms,clean_rows,total_revenue_vnd,gross_profit_vnd,q4_minus_q3_delta_vnd,warnings_count,errors_count,environment
+Run 1,2026-12-04T11:58:21.008136+00:00,2026-12-04T11:58:35.074711+00:00,COMPLETED,14066,9686,2151,287,1935,45120,465720850973,205306047493,2316746530,2,0,Python 3.12.13 on Windows 11
+Run 2,2026-12-04T11:58:35.074711+00:00,2026-12-04T11:58:48.278581+00:00,COMPLETED,13200,9544,1689,209,1750,45120,465720850973,205306047493,2316746530,2,0,Python 3.12.13 on Windows 11

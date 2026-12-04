@@ -1,0 +1,18 @@
+{
+  "scope": "status == COMPLETED (2025)",
+  "unit": "VND",
+  "std_ddof": 1,
+  "std_convention": "Độ lệch chuẩn mẫu (Sample SD, ddof=1, chia cho N-1)",
+  "N": 39754,
+  "total_revenue_vnd": 465720850973,
+  "mean": 11715068.95,
+  "median": 10094700.0,
+  "std": 16726674.96,
+  "cv_pct": 142.78,
+  "min": 1507650.0,
+  "p25": 5571750.0,
+  "p75": 15170800.0,
+  "iqr": 9599050.0,
+  "max": 721505400.0,
+  "skewness": 23.288
+}

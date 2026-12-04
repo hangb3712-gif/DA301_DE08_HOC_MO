@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_02_EDA Input Schema",
+  "type": "object",
+  "required": ["run_id", "integrated_csv_path", "output_dir"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "integrated_csv_path": { "type": "string", "description": "Đường dẫn integrated.csv từ SKL_01_DATA_PREP" },
+    "output_dir": { "type": "string", "description": "Thư mục xuất bảng thống kê, biểu đồ và hypotheses.json" },
+    "std_ddof": { "type": "integer", "enum": [0, 1], "default": 1, "description": "Quy ước độ lệch chuẩn: 1 (mẫu) hoặc 0 (tổng thể)" },
+    "correlation_method": { "type": "string", "enum": ["auto", "pearson", "spearman"], "default": "auto" },
+    "min_outliers_to_inspect": { "type": "integer", "minimum": 2, "default": 2 }
+  }
+}

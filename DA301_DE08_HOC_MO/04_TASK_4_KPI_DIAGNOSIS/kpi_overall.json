@@ -1,0 +1,53 @@
+{
+  "full_year_2025": {
+    "total_tx": 45120,
+    "completed_tx": 39754,
+    "revenue_vnd": 465720850973,
+    "cost_vnd": 260414803480,
+    "gross_profit_vnd": 205306047493,
+    "gross_margin_pct": 44.0835,
+    "gross_margin_note": "OK",
+    "aov_vnd": 11715068.95,
+    "aov_note": "OK",
+    "revenue_target_vnd": 482961788443,
+    "target_attainment_pct": 96.4302,
+    "target_attainment_note": "OK",
+    "attendance_pct_mean": 62.5743,
+    "event_score_mean_valid_n": 29688,
+    "event_score_mean_avg": 2.9954
+  },
+  "q3_2025": {
+    "total_tx": 11302,
+    "completed_tx": 10118,
+    "revenue_vnd": 117288398340,
+    "cost_vnd": 64262546940,
+    "gross_profit_vnd": 53025851400,
+    "gross_margin_pct": 45.2098,
+    "gross_margin_note": "OK",
+    "aov_vnd": 11592053.6,
+    "aov_note": "OK",
+    "revenue_target_vnd": 122338638848,
+    "target_attainment_pct": 95.8719,
+    "target_attainment_note": "OK",
+    "attendance_pct_mean": 62.5241,
+    "event_score_mean_valid_n": 7637,
+    "event_score_mean_avg": 2.9985
+  },
+  "q4_2025": {
+    "total_tx": 11453,
+    "completed_tx": 9789,
+    "revenue_vnd": 119605144870,
+    "cost_vnd": 70941826060,
+    "gross_profit_vnd": 48663318810,
+    "gross_margin_pct": 40.6866,
+    "gross_margin_note": "OK",
+    "aov_vnd": 12218321.06,
+    "aov_note": "OK",
+    "revenue_target_vnd": 123603446437,
+    "target_attainment_pct": 96.7652,
+    "target_attainment_note": "OK",
+    "attendance_pct_mean": 62.6229,
+    "event_score_mean_valid_n": 7300,
+    "event_score_mean_avg": 3.0018
+  }
+}

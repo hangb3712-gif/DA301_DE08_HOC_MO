@@ -1,0 +1,102 @@
+{
+  "run_id": "task4_kpi_diag_2025",
+  "insights": [
+    {
+      "insight_id": "INS_01",
+      "title": "Nghịch lý Q4/2025: Doanh thu tăng nhẹ +1,98% nhờ AOV, nhưng Lợi nhuận gộp sụt giảm -8,23% và Biên lợi nhuận gộp mất 4,52 điểm %",
+      "period_and_scope": "Q3/2025 vs Q4/2025 (toàn bộ 30 cơ sở, giao dịch COMPLETED)",
+      "quantitative_evidence": "Doanh thu tăng +2,316,746,530 VNĐ (+1,98%, từ 117,29 tỷ lên 119,61 tỷ VNĐ) và tỷ lệ hoàn thành chỉ tiêu cải thiện từ 95,87% lên 96,77% nhờ AOV tăng +5,40% (11,59 triệu -> 12,22 triệu VNĐ/GD) bù cho lượng giao dịch COMPLETED giảm -329 lượt (-3,25%). Tuy nhiên, lợi nhuận gộp giảm mạnh -4,36 tỷ VNĐ (-8,23%, từ 53,03 tỷ xuống 48,66 tỷ) và biên lợi nhuận gộp tụt từ 45,21% xuống 40,69% (-4,52 điểm %).",
+      "business_implication": "Tăng trưởng doanh thu ở Q4 không đi kèm cải thiện hiệu quả sinh lời; Ban Giám đốc cần kiểm soát cơ cấu giá vốn/ưu đãi song song mục tiêu doanh thu."
+    },
+    {
+      "insight_id": "INS_02",
+      "title": "Phân hóa cực mạnh giữa các kênh và nhóm khóa học: DIRECT, WEBSITE và LANGUAGE gánh toàn bộ tăng trưởng, bù đắp cú sụt giảm -8,93 tỷ của PARTNER",
+      "period_and_scope": "Phân rã biến động doanh thu Q4 - Q3/2025 = +2,32 tỷ VNĐ (đối soát lệch 0 VNĐ trên từng chiều)",
+      "quantitative_evidence": "Theo kênh: DIRECT (+5,84 tỷ VNĐ, +14,96%) và WEBSITE (+5,40 tỷ VNĐ, +14,40%) tăng trưởng mạnh, trong khi PARTNER lao dốc -8,93 tỷ VNĐ (-21,93%, kéo giảm -385,37% biến động ròng). Theo nhóm khóa học: LANGUAGE là nhóm DUY NHẤT tăng trưởng (+8,10 tỷ VNĐ, +27,57%), còn lại OFFICE (-3,12 tỷ), DESIGN (-1,90 tỷ) và BUSINESS (-0,76 tỷ) đều giảm. Theo vùng: NAM dẫn dắt (+2,97 tỷ, nổi bật Cơ sở 14 +1,23 tỷ), trong khi TRUNG giảm -1,20 tỷ (Cơ sở 01 -0,70 tỷ).",
+      "business_implication": "Chưa có cơ sở định lượng để mở rộng ồ ạt tuyển sinh qua đối tác PARTNER ngay lúc này; cần chẩn đoán nguyên nhân sụt giảm Q4 của PARTNER và khai thác đà tăng của DIRECT/WEBSITE và nhóm LANGUAGE."
+    },
+    {
+      "insight_id": "INS_03",
+      "title": "Mức tham gia học (attendance_pct) đồng đều giữa các kênh sau kiểm soát cơ cấu khóa học và không tương quan với mức giảm giá",
+      "period_and_scope": "Toàn bộ 39.754 giao dịch COMPLETED năm 2025 (kiểm soát 4 nhóm category)",
+      "quantitative_evidence": "Cơ cấu 4 nhóm khóa học gần như đồng nhất ở cả 3 kênh (24,2%–25,5%/nhóm). Tỷ lệ tham gia trung bình của PARTNER (62,43%), WEBSITE (62,52%) và DIRECT (62,78%) chỉ chênh lệch tối đa 0,35 điểm % và KHÔNG có ý nghĩa thống kê sau khi kiểm soát category (OLS Partial F = 0.9245, p = 0.3967; partial eta^2 = 0.000047). Đồng thời, tương quan giữa discount_rate (PARTNER TB 10,62% vs DIRECT 6,83%) và attendance_pct gần bằng 0 (Spearman rho = 0.0068, p = 0.1731).",
+      "business_implication": "Rủi ro của kênh PARTNER không nằm ở tỷ lệ tham gia học bị tụt hậu nghiêm trọng (và không thể kết luận về chất lượng giảng dạy), mà nằm ở hiệu suất thương mại suy giảm (doanh thu Q4 -21,93%, giảm giá cao nhưng AOV thấp nhất: 11,35 triệu VNĐ)."
+    }
+  ],
+  "management_actions": [
+    {
+      "action_id": "ACT_01",
+      "action_name": "Tái cấu trúc chính sách tư vấn tuyển sinh & rà soát kênh PARTNER trước khi mở rộng; tập trung chuyển đổi nhóm LANGUAGE qua DIRECT và WEBSITE",
+      "target_audience": "Đội ngũ tuyển sinh kênh PARTNER, quản lý đối tác và bộ phận tư vấn các cơ sở có doanh thu giảm mạnh (miền TRUNG: U001, U025; miền BẮC: U024, U018).",
+      "problem_addressed": "Kênh PARTNER sụt giảm -8,93 tỷ VNĐ (-21,93%) ở Q4/2025 dù duy trì mức chiết khấu trung bình cao nhất (10,62%), trong khi biên lợi nhuận gộp toàn hệ thống giảm -4,52 điểm %.",
+      "implementation_steps": "1) Tạm hoãn mở rộng quy mô đối tác đại trà; kiểm toán hiệu quả từng đối tác và thắt chặt điều kiện áp dụng mức discount cao (>10%) vì dữ liệu cho thấy chiết khấu cao không làm tăng attendance_pct. 2) Nhân rộng kịch bản tư vấn khóa LANGUAGE (nhóm duy nhất tăng +8,10 tỷ ở Q4) và gói đăng ký số lượng lớn trên 2 kênh hiệu quả cao là DIRECT (+5,84 tỷ) và WEBSITE (+5,40 tỷ), ưu tiên hỗ trợ các cơ sở suy giảm tại miền TRUNG.",
+      "responsible_unit": "Phòng Tuyển sinh & Đối tác phối hợp Phòng Tài chính – Kế hoạch và Giám đốc các Cơ sở vùng TRUNG/BẮC.",
+      "tracking_kpis": "Doanh thu & Biên lợi nhuận gộp theo kênh (mục tiêu đưa Gross Margin về >=44%), Tỷ lệ hoàn thành chỉ tiêu (>=98%), Tỷ lệ giảm giá trung bình kênh PARTNER.",
+      "evaluation_timeline": "Đánh giá thí điểm sau 1 quý (Q1/2026) và rà soát hàng tháng theo bảng KPI cấp (month, campus_id).",
+      "risks_and_limitations": "Thắt chặt chiết khấu đối tác có thể làm giảm ngắn hạn số lượt đăng ký từ khách nhạy cảm giá; dữ liệu hiện tại chưa tách riêng từng mã đối tác cụ thể nên cần bổ sung trường partner_id trong CRM.",
+      "measurement_method": "So sánh Difference-in-Differences (Q1/2026 vs Q4/2025) trên doanh thu, lợi nhuận gộp, Gross Margin và AOV giữa nhóm cơ sở/kênh áp dụng chính sách mới và nhóm đối chứng."
+    },
+    {
+      "action_id": "ACT_02",
+      "action_name": "Thiết lập quy trình theo dõi và hỗ trợ duy trì mức tham gia học (attendance_pct) chuẩn hóa trên toàn hệ thống, ưu tiên nhóm học viên có rủi ro bỏ buổi sớm",
+      "target_audience": "Học viên đã đăng ký COMPLETED có mức tham gia dưới trung vị (<62,5%) hoặc thuộc các giao dịch chưa ghi nhận sự kiện tương tác (11.412 giao dịch có event_count = 0), áp dụng đồng đều trên cả 3 kênh và 4 nhóm khóa (đặc biệt DESIGN & BUSINESS).",
+      "problem_addressed": "Tỷ lệ tham gia trung bình toàn hệ thống mới đạt 62,57% (ổn định nhưng chưa cao) và hơn 25% giao dịch sạch chưa có bản ghi nhật ký tương tác (events), trong khi học viên nhóm OFFICE/DESIGN/BUSINESS đang suy giảm doanh thu ở Q4.",
+      "implementation_steps": "1) Chuẩn hóa việc ghi nhận nhật ký ATTENDANCE cho 100% lượt đăng ký COMPLETED để xóa khoảng trống dữ liệu (event_count = 0). 2) Triển khai cảnh báo sớm (nhắc lịch học, hỗ trợ sắp xếp lịch bù/tư vấn học vụ) cho học viên có attendance_pct < 50% trong 2 tuần đầu khai giảng, không phân biệt kênh tuyển sinh.",
+      "responsible_unit": "Phòng Đào tạo & Bộ phận Chăm sóc Học viên tại 30 cơ sở.",
+      "tracking_kpis": "Tỷ lệ tham gia bình quân MEAN(attendance_pct) trên COMPLETED (mục tiêu tăng +3 đến +5 điểm %), tỷ lệ giao dịch có ghi nhận events (>=95%), tỷ lệ quay lại đăng ký của phân khúc NEW/REGULAR.",
+      "evaluation_timeline": "Theo dõi theo chu kỳ tháng và tổng kết sau 1 quý (Q1/2026).",
+      "risks_and_limitations": "Attendance_pct chỉ đo mức độ có mặt/tham gia ghi nhận, không phản ánh trực tiếp kết quả học tập; cần bổ sung dữ liệu khảo sát hài lòng và điểm đánh giá đầu ra để đo chất lượng đào tạo đầy đủ.",
+      "measurement_method": "So sánh sự thay đổi MEAN/Median attendance_pct và tỷ lệ đăng ký lặp lại trước/sau triển khai quy trình hỗ trợ trên nhóm học viên nhận cảnh báo sớm."
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis_id": "H1",
+      "hypothesis_name": "Quan hệ giữa discount_rate và attendance_pct (COMPLETED)",
+      "H0": "Không có tương quan đơn điệu giữa discount_rate và attendance_pct (rho = 0).",
+      "H1": "Tồn tại tương quan đơn điệu giữa discount_rate và attendance_pct (rho != 0).",
+      "method": "Spearman Rank Correlation (tái kiểm chứng từ Task 3)",
+      "assumptions": "Các giao dịch độc lập; phi tham số, không yêu cầu phân phối chuẩn.",
+      "sample_size": 39754,
+      "test_statistic": "Spearman rho = 0.006832",
+      "p_value": 0.173122,
+      "alpha": 0.05,
+      "effect_size_or_ci": "rho = +0.0068 (gần bằng 0)",
+      "conclusion": "CHƯA ĐỦ CƠ SỞ BÁC BỎ H0 (không có tương quan có ý nghĩa thống kê)",
+      "business_meaning": "Không có bằng chứng cho thấy tăng giảm học phí kéo theo tăng hay giảm tỷ lệ tham gia ở cấp toàn tập; chính sách giảm giá sâu không tự động cải thiện tương tác học viên.",
+      "limitations": "Tương quan không chứng minh nhân quả; có thể còn yếu tố hành vi học viên chưa đo lường."
+    },
+    {
+      "hypothesis_id": "H2",
+      "hypothesis_name": "Khác biệt attendance_pct giữa 3 kênh tuyển sinh có kiểm soát cơ cấu category",
+      "H0": "Sau khi kiểm soát cơ cấu category, không có sự khác biệt về attendance_pct trung bình giữa DIRECT, WEBSITE và PARTNER.",
+      "H1": "Sau khi kiểm soát category, tồn tại sự khác biệt về attendance_pct giữa ít nhất 2 kênh.",
+      "method": "OLS Regression có biến kiểm soát cố định category (attendance_pct ~ channel + category) + Partial F-test + hậu kiểm Bonferroni (3 cặp)",
+      "assumptions": "Cỡ mẫu rất lớn (N=39,754, định lý giới hạn trung tâm bảo đảm ước lượng OLS ổn định); kiểm soát hoàn toàn 4 nhóm category.",
+      "sample_size": 39754,
+      "test_statistic": "Partial F(2, 39748) = 0.9245; PARTNER vs DIRECT: beta = -0.3514 đpt (t = -1.3063)",
+      "p_value": 0.396743,
+      "alpha": 0.05,
+      "effect_size_or_ci": "Partial eta^2 = 0.000047; 95% CI (PARTNER vs DIRECT) = [-0.879, +0.176] đpt; p_Bonf(PARTNER vs DIRECT) = 0.5744; p_Bonf(WEBSITE vs DIRECT) = 0.9830",
+      "conclusion": "CHƯA ĐỦ CƠ SỞ BÁC BỎ H0 (F-test p > 0.05, effect size gần 0)",
+      "business_meaning": "Chênh lệch tỷ lệ tham gia giữa PARTNER (62,43%) và DIRECT (62,78%) chỉ khoảng -0,35 điểm % và KHÔNG có ý nghĩa thống kê hay thực tiễn sau khi kiểm soát category. Vấn đề chính của kênh PARTNER nằm ở doanh thu Q4 sụt giảm -21,93% và chiết khấu cao (10,62%), không phải ở mức độ tham gia học bị tụt hậu nghiêm trọng.",
+      "limitations": "Chỉ phản ánh chỉ số tham gia được ghi nhận (attendance_pct), TUYỆT ĐỐI không phản ánh chất lượng giảng dạy hay kết quả học tập; chưa kiểm soát đặc điểm cá nhân/giảng viên."
+    },
+    {
+      "hypothesis_id": "H3",
+      "hypothesis_name": "Đóng góp không đồng đều theo kênh & nhóm khóa học vào biến động doanh thu Q3–Q4/2025",
+      "H0": "Mức biến động doanh thu Q3->Q4 phân bổ đồng đều giữa các kênh/nhóm khóa và không có khác biệt doanh thu trung bình/giao dịch giữa Q3 và Q4.",
+      "H1": "Biến động doanh thu Q3->Q4 tập trung bất đối xứng ở một số kênh/nhóm khóa (và AOV Q4 khác Q3).",
+      "method": "Phân rã đóng góp kế toán đối soát 0 VNĐ (Variance Decomposition) + kiểm định Welch t-test cho doanh thu giao dịch Q4 vs Q3",
+      "assumptions": "Các nhóm trong cùng một chiều không giao nhau; phân rã mang tính kế toán (không phải bằng chứng nhân quả); Welch t-test không đòi hỏi phương sai bằng nhau.",
+      "sample_size": 19907,
+      "test_statistic": "Welch t(19479) = 2.4989 (AOV Q4 - Q3 = +626,267 VNĐ/GD); Net delta = +2,316,746,530 VNĐ",
+      "p_value": 0.012467,
+      "alpha": 0.05,
+      "effect_size_or_ci": "PARTNER: -8.93 tỷ (-385.4% share); DIRECT: +5.84 tỷ (+252.3%); WEBSITE: +5.40 tỷ (+233.1%); LANGUAGE: +8.10 tỷ (+349.7%)",
+      "conclusion": "BÁC BỎ H0 (phân rã kế toán cho thấy phân hóa cực mạnh và AOV Q4 tăng có ý nghĩa thống kê, p < 0.05)",
+      "business_meaning": "Tăng trưởng +2,32 tỷ VNĐ ở Q4 hoàn toàn nhờ DIRECT (+5,84 tỷ), WEBSITE (+5,40 tỷ) và nhóm LANGUAGE (+8,10 tỷ) bù đắp cho cú sụt giảm nghiêm trọng của kênh PARTNER (-8,93 tỷ) và nhóm OFFICE (-3,12 tỷ).",
+      "limitations": "Phân rã đóng góp là quan hệ cộng trừ kế toán, không chứng minh quan hệ nhân quả trực tiếp."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+﻿kpi_name,formula,scope,observations_n,pipeline_value,independent_value,abs_diff,rel_diff_pct,tolerance,conclusion
+KPI 1 – Total Revenue (VNĐ),SUM(ROUND_HALF_UP(qty * unit_price * (1 - discount_rate))) on COMPLETED,2025 Full Year (COMPLETED only; non-completed rev = 0),39754,465720850973.0,465720850973.0,0.0,0.0,0 VND (exact match),PASS
+KPI 2 – Total Gross Profit (VNĐ),SUM(r - c) on COMPLETED,2025 Full Year (COMPLETED only),39754,205306047493.0,205306047493.0,0.0,0.0,0 VND (exact match),PASS
+KPI 3 – Gross Margin (%),"SUM(g) / SUM(r) * 100 (ratio of totals, NOT mean of ratios)",2025 Full Year (COMPLETED only),39754,44.0835,44.0835,1e-06,2e-06,<= 0.0005 percentage points,PASS
+KPI 4 – Average Completed Transaction Value / AOV (VNĐ),SUM(r) / COUNT(COMPLETED),2025 Full Year (COMPLETED only),39754,11715068.95,11715068.95,0.0016,0.0,<= 0.01 VND,PASS
+KPI 5 – Target Completion Rate (%),SUM(r) / SUM(revenue_target) * 100 (month × campus grain),2025 Full Year (360 month-campus targets),360,96.4302,96.4302,3.5e-05,3.6e-05,<= 0.0005 percentage points,PASS

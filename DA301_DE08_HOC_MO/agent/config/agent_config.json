@@ -1,0 +1,65 @@
+{
+  "agent_name": "HocMo_DA301_DE08_Analytics_Agent",
+  "version": "1.0.0",
+  "enterprise": "Trung tâm đào tạo Học Mở (Giả lập - DA301 Đề 08)",
+  "data_dictionary_ref": "DATA_DICTIONARY (5).md",
+  "schema_mapping_ref": "schema_mapping.json",
+  "manifest_ref": "manifest.json",
+  "required_transaction_columns": [
+    "record_id",
+    "record_date",
+    "campus_id",
+    "course_id",
+    "learner_id",
+    "channel",
+    "quantity",
+    "unit_price",
+    "unit_cost",
+    "discount_rate",
+    "status",
+    "attendance_pct"
+  ],
+  "valid_domains": {
+    "channel": ["DIRECT", "WEBSITE", "PARTNER"],
+    "status": ["COMPLETED", "CANCELLED", "RETURNED"],
+    "region": ["BAC", "TRUNG", "NAM"],
+    "category": ["LANGUAGE", "OFFICE", "DESIGN", "BUSINESS"],
+    "segment": ["NEW", "REGULAR", "PRIORITY"]
+  },
+  "kpi_rules": {
+    "rounding_mode": "ROUND_HALF_UP",
+    "revenue_scope": "COMPLETED_ONLY",
+    "zero_denominator_policy": "RETURN_NA_WITH_EXPLANATION",
+    "compare_periods": {
+      "base": "2025-Q3",
+      "current": "2025-Q4"
+    },
+    "std_ddof": 1
+  },
+  "checkpoints": [
+    {
+      "id": "CP1_PRE_PROCESSING",
+      "stage": "Data Validation",
+      "blocking": true,
+      "description": "Kiểm tra đủ tệp, đủ 12 cột bắt buộc, đúng schema_mapping.json và tính duy nhất khóa danh mục trước khi xử lý."
+    },
+    {
+      "id": "CP2_POST_PREPARATION",
+      "stage": "Data Integration",
+      "blocking": true,
+      "description": "Đối soát raw_rows == clean_rows + quarantine_rows + duplicate_rows, kiểm tra xung đột trùng record_id và xác minh phép nối không làm tăng số giao dịch/doanh thu."
+    },
+    {
+      "id": "CP3_PRE_PUBLISH",
+      "stage": "Quality Assurance & Reporting",
+      "blocking": true,
+      "description": "Kiểm tra nhất quán công thức KPI, đối soát tổng đóng góp từng chiều Q3-Q4, bằng chứng định lượng cho 2 giả thuyết và tuân thủ giới hạn suy diễn."
+    }
+  ],
+  "pipeline_order": [
+    "SKL_01_DATA_PREP",
+    "SKL_02_EDA",
+    "SKL_03_KPI",
+    "SKL_04_DIAGNOSIS"
+  ]
+}

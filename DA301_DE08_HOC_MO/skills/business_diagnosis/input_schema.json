@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_04_DIAGNOSIS Input Schema",
+  "type": "object",
+  "required": ["run_id", "integrated_csv_path", "eda_artifacts_dir", "kpi_artifacts_dir", "dimensions", "output_dir"],
+  "properties": {
+    "run_id": { "type": "string" },
+    "integrated_csv_path": { "type": "string" },
+    "eda_artifacts_dir": { "type": "string" },
+    "kpi_artifacts_dir": { "type": "string" },
+    "dimensions": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "enum": ["category", "region", "campus_id", "channel", "segment"] },
+      "default": ["category", "region", "channel", "segment"]
+    },
+    "output_dir": { "type": "string" }
+  }
+}

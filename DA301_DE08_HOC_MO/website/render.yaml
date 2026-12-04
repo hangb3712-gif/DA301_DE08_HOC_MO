@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: hoc-mo-da301-de08-backend
+    runtime: python
+    buildCommand: pip install -r DA301_DE08_HOC_MO/requirements.txt
+    startCommand: python DA301_DE08_HOC_MO/website/server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.13
+      - key: PORT
+        value: 8000

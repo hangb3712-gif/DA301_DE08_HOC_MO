@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKL_01_DATA_PREP Output Schema",
+  "type": "object",
+  "required": ["skill_id", "run_id", "status", "artifacts", "reconciliation", "checkpoint_2_passed"],
+  "properties": {
+    "skill_id": { "type": "string", "const": "SKL_01_DATA_PREP" },
+    "run_id": { "type": "string" },
+    "status": { "type": "string", "enum": ["SUCCESS", "HALTED_CHECKPOINT", "FAILED"] },
+    "artifacts": {
+      "type": "object",
+      "required": ["clean_csv", "integrated_csv", "quarantine_csv", "duplicates_csv", "quality_report_json"],
+      "properties": {
+        "clean_csv": { "type": "string" },
+        "integrated_csv": { "type": "string" },
+        "quarantine_csv": { "type": "string" },
+        "duplicates_csv": { "type": "string" },
+        "quality_report_json": { "type": "string" },
+        "quality_report_md": { "type": "string" }
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "required": ["raw_rows", "clean_rows", "quarantine_rows", "duplicate_rows", "row_balance_ok", "join_row_preserved", "join_revenue_preserved"],
+      "properties": {
+        "raw_rows": { "type": "integer" },
+        "clean_rows": { "type": "integer" },
+        "quarantine_rows": { "type": "integer" },
+        "duplicate_rows": { "type": "integer" },
+        "row_balance_ok": { "type": "boolean" },
+        "join_row_preserved": { "type": "boolean" },
+        "join_revenue_preserved": { "type": "boolean" },
+        "conflicting_duplicate_groups": { "type": "integer" }
+      }
+    },
+    "checkpoint_2_passed": { "type": "boolean" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "errors": { "type": "array", "items": { "type": "string" } }
+  }
+}

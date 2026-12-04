@@ -1,0 +1,152 @@
+[
+  {
+    "channel": "DIRECT",
+    "category": "ALL_CATEGORIES",
+    "completed_tx": 13294,
+    "attendance_mean": 62.777,
+    "attendance_median": 63.0,
+    "attendance_std": 21.806,
+    "discount_mean_pct": 6.828,
+    "category_share_within_channel_pct": 100.0
+  },
+  {
+    "channel": "PARTNER",
+    "category": "ALL_CATEGORIES",
+    "completed_tx": 13118,
+    "attendance_mean": 62.429,
+    "attendance_median": 62.0,
+    "attendance_std": 21.811,
+    "discount_mean_pct": 10.616,
+    "category_share_within_channel_pct": 100.0
+  },
+  {
+    "channel": "WEBSITE",
+    "category": "ALL_CATEGORIES",
+    "completed_tx": 13342,
+    "attendance_mean": 62.516,
+    "attendance_median": 62.0,
+    "attendance_std": 21.957,
+    "discount_mean_pct": 6.811,
+    "category_share_within_channel_pct": 100.0
+  },
+  {
+    "channel": "DIRECT",
+    "category": "BUSINESS",
+    "completed_tx": 3395,
+    "attendance_mean": 62.574,
+    "attendance_median": 63.0,
+    "attendance_std": 21.902,
+    "discount_mean_pct": 6.773,
+    "category_share_within_channel_pct": 25.538
+  },
+  {
+    "channel": "DIRECT",
+    "category": "DESIGN",
+    "completed_tx": 3391,
+    "attendance_mean": 62.496,
+    "attendance_median": 63.0,
+    "attendance_std": 21.886,
+    "discount_mean_pct": 6.935,
+    "category_share_within_channel_pct": 25.508
+  },
+  {
+    "channel": "DIRECT",
+    "category": "LANGUAGE",
+    "completed_tx": 3218,
+    "attendance_mean": 62.938,
+    "attendance_median": 64.0,
+    "attendance_std": 21.677,
+    "discount_mean_pct": 6.622,
+    "category_share_within_channel_pct": 24.206
+  },
+  {
+    "channel": "DIRECT",
+    "category": "OFFICE",
+    "completed_tx": 3290,
+    "attendance_mean": 63.118,
+    "attendance_median": 63.5,
+    "attendance_std": 21.755,
+    "discount_mean_pct": 6.977,
+    "category_share_within_channel_pct": 24.748
+  },
+  {
+    "channel": "PARTNER",
+    "category": "BUSINESS",
+    "completed_tx": 3272,
+    "attendance_mean": 62.336,
+    "attendance_median": 62.0,
+    "attendance_std": 22.057,
+    "discount_mean_pct": 10.699,
+    "category_share_within_channel_pct": 24.943
+  },
+  {
+    "channel": "PARTNER",
+    "category": "DESIGN",
+    "completed_tx": 3282,
+    "attendance_mean": 61.959,
+    "attendance_median": 61.0,
+    "attendance_std": 21.567,
+    "discount_mean_pct": 10.555,
+    "category_share_within_channel_pct": 25.019
+  },
+  {
+    "channel": "PARTNER",
+    "category": "LANGUAGE",
+    "completed_tx": 3309,
+    "attendance_mean": 62.489,
+    "attendance_median": 62.0,
+    "attendance_std": 21.886,
+    "discount_mean_pct": 10.542,
+    "category_share_within_channel_pct": 25.225
+  },
+  {
+    "channel": "PARTNER",
+    "category": "OFFICE",
+    "completed_tx": 3255,
+    "attendance_mean": 62.934,
+    "attendance_median": 63.0,
+    "attendance_std": 21.729,
+    "discount_mean_pct": 10.67,
+    "category_share_within_channel_pct": 24.813
+  },
+  {
+    "channel": "WEBSITE",
+    "category": "BUSINESS",
+    "completed_tx": 3349,
+    "attendance_mean": 62.529,
+    "attendance_median": 62.0,
+    "attendance_std": 21.977,
+    "discount_mean_pct": 6.821,
+    "category_share_within_channel_pct": 25.101
+  },
+  {
+    "channel": "WEBSITE",
+    "category": "DESIGN",
+    "completed_tx": 3393,
+    "attendance_mean": 62.555,
+    "attendance_median": 62.0,
+    "attendance_std": 22.028,
+    "discount_mean_pct": 6.826,
+    "category_share_within_channel_pct": 25.431
+  },
+  {
+    "channel": "WEBSITE",
+    "category": "LANGUAGE",
+    "completed_tx": 3288,
+    "attendance_mean": 62.711,
+    "attendance_median": 63.0,
+    "attendance_std": 22.069,
+    "discount_mean_pct": 6.773,
+    "category_share_within_channel_pct": 24.644
+  },
+  {
+    "channel": "WEBSITE",
+    "category": "OFFICE",
+    "completed_tx": 3312,
+    "attendance_mean": 62.269,
+    "attendance_median": 63.0,
+    "attendance_std": 21.759,
+    "discount_mean_pct": 6.822,
+    "category_share_within_channel_pct": 24.824
+  }
+]

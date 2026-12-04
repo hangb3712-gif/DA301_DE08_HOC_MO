@@ -1,0 +1,7 @@
+﻿test_name,environment,http_status,result,detail
+Web UI Frontend (GET /),In-Process Handler Test (AgentWebHandler),200,PASS,"HTML size = 15,916 bytes"
+Backend Health Check (GET /api/v1/health),In-Process Handler Test (AgentWebHandler),200,PASS,"skills=['SKL_01_DATA_PREP', 'SKL_02_EDA', 'SKL_03_KPI', 'SKL_04_DIAGNOSIS']"
+Upload & Run Missing Column (POST /upload + /runs),In-Process Handler Test (AgentWebHandler),422,PASS,"status=HALTED_CHECKPOINT, errors=[""ERR_MISSING_REQUIRED_COLUMN: Tệp upl_0c3e0250_missing_cols.csv thiếu cột bắt buộc: ['course_id', 'learner_id', 'channel', 'quantity', 'unit_price', 'unit_cost', 'discount_rate', 'status', 'attendance_pct']. Dừng xử lý và giữ nguyên kết quả hợp lệ trước đó.""]"
+Full 4-Skill Live Run (POST /api/v1/runs),In-Process Handler Test (AgentWebHandler),200,PASS,"run_id=web_20261204_120038_1a47a3, duration=13392ms, rev=465,720,850,973 VND, downloads=56"
+Download Real Artifacts (CSV & PNG),In-Process Handler Test (AgentWebHandler),200,PASS,"clean.csv=7,616,462 bytes, 02_eda/charts/chart_01_revenue_distribution.png=258,612 bytes"
+Public Online URL Verification (Vercel + Render),Public Cloud (Vercel/Render),0,PENDING_USER_DEPLOY,"Môi trường sandbox ngoại tuyến không có quyền đăng nhập Vercel/Render; đã đóng gói sẵn vercel.json, render.yaml, Dockerfile và DEPLOYMENT_GUIDE.md để Vi đẩy lên trực tuyến và điền URL xác thực."

@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-04T11:58:15.216537+00:00", "run_id": "tc07_replay_run1", "event_type": "PIPELINE_START", "run_mode": "replay_test", "resume_from": null}
+{"timestamp": "2026-12-04T11:58:17.527209+00:00", "run_id": "tc07_replay_run1", "event_type": "SKILL_RESULT", "skill_id": "SKL_01_DATA_PREP", "status": "SUCCESS", "duration_ms": 2309}
+{"timestamp": "2026-12-04T11:58:17.527209+00:00", "run_id": "tc07_replay_run1", "event_type": "PIPELINE_COMPLETED", "completed_skills": ["SKL_01_DATA_PREP"], "total_duration_ms": 2310}

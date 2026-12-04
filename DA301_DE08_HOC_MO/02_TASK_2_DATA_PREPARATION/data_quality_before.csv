@@ -1,0 +1,47 @@
+﻿file,column,total_rows,missing_count,missing_pct,unique_non_empty,whitespace_issues,invalid_or_error_count,invalid_or_error_pct,notes
+units.csv,campus_id,30,0,0.0,30,0,0,0.0,OK
+units.csv,unit_name,30,0,0.0,30,0,0,0.0,OK
+units.csv,region,30,0,0.0,3,0,0,0.0,OK
+items.csv,course_id,120,0,0.0,120,0,0,0.0,OK
+items.csv,item_name,120,0,0.0,120,0,0,0.0,OK
+items.csv,category,120,0,0.0,4,0,0,0.0,OK
+items.csv,standard_price,120,0,0.0,9,0,0,0.0,OK
+items.csv,sla_days,120,0,0.0,4,0,0,0.0,OK
+parties.csv,learner_id,6000,0,0.0,6000,0,0,0.0,OK
+parties.csv,segment,6000,0,0.0,3,0,0,0.0,OK
+targets.csv,month,360,0,0.0,12,0,0,0.0,OK
+targets.csv,campus_id,360,0,0.0,30,0,0,0.0,OK
+targets.csv,revenue_target,360,0,0.0,360,0,0,0.0,OK
+context.csv,month,360,0,0.0,12,0,0,0.0,OK
+context.csv,campus_id,360,0,0.0,30,0,0,0.0,OK
+context.csv,promo_index,360,0,0.0,11,0,0,0.0,OK
+context.csv,operating_days,360,0,0.0,3,0,0,0.0,OK
+events.csv,event_id,71824,0,0.0,71824,0,0,0.0,OK
+events.csv,record_id,71824,0,0.0,35897,0,35927,50.0209,Trùng record_id nội bộ tệp: 35927
+events.csv,event_type,71824,0,0.0,1,0,0,0.0,OK
+events.csv,event_date,71824,0,0.0,367,0,0,0.0,OK
+events.csv,event_score,71824,0,0.0,5,0,0,0.0,OK
+source_A.csv,record_id,24000,0,0.0,24000,0,0,0.0,OK
+source_A.csv,record_date,24000,0,0.0,365,0,0,0.0,OK
+source_A.csv,campus_id,24000,0,0.0,60,480,0,0.0,Chữ thường/chưa chuẩn hoa=480
+source_A.csv,course_id,24000,0,0.0,121,0,480,2.0,Sai FK items=480
+source_A.csv,learner_id,24000,0,0.0,5899,0,0,0.0,OK
+source_A.csv,channel,24000,0,0.0,3,0,0,0.0,OK
+source_A.csv,quantity,24000,0,0.0,17,0,0,0.0,OK
+source_A.csv,unit_price,24000,0,0.0,55,0,480,2.0,Có dấu phẩy hàng nghìn=480; Không chuyển số được / âm=480
+source_A.csv,unit_cost,24000,0,0.0,18,0,0,0.0,OK
+source_A.csv,discount_rate,24000,0,0.0,13,0,480,2.0,"Ngoài [0, 1] hoặc lỗi số=480"
+source_A.csv,status,24000,0,0.0,3,0,0,0.0,OK
+source_A.csv,attendance_pct,24000,0,0.0,76,0,0,0.0,OK
+source_B.csv,src_record_id,24480,0,0.0,24000,0,480,1.9608,Trùng record_id nội bộ tệp: 480
+source_B.csv,src_record_date,24480,0,0.0,638,0,480,1.9608,Định dạng DD/MM/YYYY cần chuẩn hóa=480; Ngày không hợp lệ=480
+source_B.csv,src_campus_id,24480,480,1.9608,30,0,0,0.0,Thiếu=480
+source_B.csv,src_course_id,24480,0,0.0,120,0,0,0.0,OK
+source_B.csv,src_learner_id,24480,0,0.0,5887,0,0,0.0,OK
+source_B.csv,src_channel,24480,0,0.0,3,0,0,0.0,OK
+source_B.csv,src_quantity,24480,0,0.0,15,0,480,1.9608,Không phải số nguyên > 0: 480
+source_B.csv,src_unit_price,24480,0,0.0,27,0,0,0.0,OK
+source_B.csv,src_unit_cost,24480,0,0.0,18,0,0,0.0,OK
+source_B.csv,src_discount_rate,24480,0,0.0,12,0,0,0.0,OK
+source_B.csv,src_status,24480,0,0.0,6,0,0,0.0,Ngoài danh mục=0; chưa chuẩn hoa=480
+source_B.csv,src_attendance_pct,24480,0,0.0,76,0,0,0.0,OK
