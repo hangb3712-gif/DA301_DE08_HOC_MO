@@ -1,0 +1,15 @@
+# Exclude heavy academic report folders not needed by runtime web app
+DA301_DE08_HOC_MO/01_TASK_1_ARCHITECTURE/
+DA301_DE08_HOC_MO/02_TASK_2_DATA_PREPARATION/
+DA301_DE08_HOC_MO/03_TASK_3_EDA/
+DA301_DE08_HOC_MO/04_TASK_4_KPI_DIAGNOSIS/
+DA301_DE08_HOC_MO/05_TASK_5_TESTING_DEPLOYMENT/
+DA301_DE08_HOC_MO/data/
+DA301_DE08_HOC_MO/website/run_outputs/
+DA301_DE08_HOC_MO/website/uploads/
+DA301_DE08_HOC_MO/website/logs/
+DA301_DE08_HOC_MO/website/tests/
+__pycache__/
+*.pyc
+.venv/
+.git/

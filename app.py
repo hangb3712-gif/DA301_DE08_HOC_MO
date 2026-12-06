@@ -15,7 +15,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 
 REPO_ROOT = Path(__file__).resolve().parent
 PROJECT_ROOT = REPO_ROOT / "DA301_DE08_HOC_MO"
@@ -52,19 +52,30 @@ app.add_middleware(
 )
 
 
+def _read_public_asset(filename: str, media_type: str) -> Response:
+    candidates = [
+        PUBLIC_DIR / filename,
+        Path.cwd() / "DA301_DE08_HOC_MO" / "website" / "public" / filename,
+    ]
+    for p in candidates:
+        if p.is_file():
+            return Response(content=p.read_text(encoding="utf-8"), media_type=media_type)
+    raise HTTPException(status_code=404, detail=f"Không tìm thấy tệp giao diện: {filename}")
+
+
 @app.get("/", response_class=HTMLResponse)
 def serve_home():
-    return FileResponse(PUBLIC_DIR / "index.html", media_type="text/html; charset=utf-8")
+    return _read_public_asset("index.html", "text/html; charset=utf-8")
 
 
 @app.get("/styles.css")
 def serve_css():
-    return FileResponse(PUBLIC_DIR / "styles.css", media_type="text/css; charset=utf-8")
+    return _read_public_asset("styles.css", "text/css; charset=utf-8")
 
 
 @app.get("/app.js")
 def serve_js():
-    return FileResponse(PUBLIC_DIR / "app.js", media_type="application/javascript; charset=utf-8")
+    return _read_public_asset("app.js", "application/javascript; charset=utf-8")
 
 
 @app.get("/api/v1/health")

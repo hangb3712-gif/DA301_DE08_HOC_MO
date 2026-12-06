@@ -3,7 +3,8 @@
   "framework": "fastapi",
   "functions": {
     "app.py": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "{*.csv,*.json,DA301_DE08_HOC_MO/website/**,DA301_DE08_HOC_MO/agent/**,DA301_DE08_HOC_MO/skills/**}"
     }
   }
 }
