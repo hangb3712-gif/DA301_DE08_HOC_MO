@@ -49,9 +49,15 @@ WEBSITE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = WEBSITE_DIR.parent
 WORKSPACE_ROOT = PROJECT_ROOT.parent
 PUBLIC_DIR = WEBSITE_DIR / "public"
-UPLOADS_DIR = WEBSITE_DIR / "uploads"
-RUNS_DIR = WEBSITE_DIR / "run_outputs"
-WEB_LOGS_DIR = WEBSITE_DIR / "logs"
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+if IS_VERCEL:
+    os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+    _RUNTIME_BASE = Path("/tmp/hocmo_agent")
+else:
+    _RUNTIME_BASE = WEBSITE_DIR
+UPLOADS_DIR = _RUNTIME_BASE / "uploads"
+RUNS_DIR = _RUNTIME_BASE / "run_outputs"
+WEB_LOGS_DIR = _RUNTIME_BASE / "logs"
 
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024  # 25 MB per request
 
@@ -94,13 +100,16 @@ _ACTIVE_RUNS: Dict[str, Dict[str, Any]] = {}
 
 
 def _setup_web_logger() -> logging.Logger:
-    WEB_LOGS_DIR.mkdir(parents=True, exist_ok=True)
     logger = logging.getLogger("HOCMO_WEB")
     logger.setLevel(logging.INFO)
     if not logger.handlers:
-        fh = logging.FileHandler(WEB_LOGS_DIR / "website_server.log", encoding="utf-8")
-        fh.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
-        logger.addHandler(fh)
+        try:
+            WEB_LOGS_DIR.mkdir(parents=True, exist_ok=True)
+            handler: logging.Handler = logging.FileHandler(WEB_LOGS_DIR / "website_server.log", encoding="utf-8")
+        except OSError:
+            handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s"))
+        logger.addHandler(handler)
     return logger
 
 

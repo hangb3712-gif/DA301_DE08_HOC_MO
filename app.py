@@ -24,6 +24,8 @@ PUBLIC_DIR = WEBSITE_DIR / "public"
 
 # On Vercel, only /tmp is writable; locally use website/uploads & website/run_outputs
 IS_VERCEL = bool(os.environ.get("VERCEL"))
+if IS_VERCEL:
+    os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
 TMP_BASE = Path("/tmp/hocmo_agent") if IS_VERCEL else WEBSITE_DIR
 
 sys.path.insert(0, str(PROJECT_ROOT))
