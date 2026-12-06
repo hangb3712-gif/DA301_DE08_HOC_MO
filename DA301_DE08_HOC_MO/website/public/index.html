@@ -3,249 +3,328 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Học Mở – Business Diagnostic Agent (DA301 Đề 08)</title>
-  <style>
-    :root { --navy: #1B365D; --blue: #2B6CB0; --amber: #D97706; --green: #2F855A; --red: #C53030; --bg: #F4F7FA; --card: #FFFFFF; --text: #1A202C; }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
-    header { background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; padding: 24px 32px; }
-    header h1 { margin: 0 0 6px; font-size: 24px; }
-    header p { margin: 0; opacity: 0.9; font-size: 14px; }
-    .container { max-width: 1220px; margin: 20px auto; padding: 0 20px 48px; }
-    .card { background: var(--card); border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .card h2 { margin: 0 0 12px; color: var(--navy); font-size: 18px; border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
-    .kpi-box { background: #F8FAFC; border-left: 4px solid var(--blue); border-radius: 6px; padding: 12px 14px; }
-    .kpi-box .label { font-size: 12px; color: #4A5568; text-transform: uppercase; font-weight: 600; }
-    .kpi-box .val { font-size: 20px; font-weight: 700; color: var(--navy); margin: 4px 0; }
-    .kpi-box .sub { font-size: 12px; color: #4A5568; }
-    .btn { background: var(--blue); color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px; }
-    .btn:hover { background: var(--navy); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-amber { background: var(--amber); }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: 700; }
-    .badge-CONTINUE, .badge-COMPLETED { background: #E6F4EA; color: var(--green); }
-    .badge-WARN { background: #FEF3C7; color: #92400E; }
-    .badge-HALT, .badge-HALTED_CHECKPOINT, .badge-FAILED { background: #FEE2E2; color: var(--red); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-    th, td { border: 1px solid #E2E8F0; padding: 8px 10px; text-align: left; }
-    th { background: var(--navy); color: #fff; }
-    tr:nth-child(even) { background: #F8FAFC; }
-    .chart-img { width: 100%; border: 1px solid #E2E8F0; border-radius: 6px; margin-top: 8px; }
-    .hidden { display: none; }
-    .status-bar { padding: 12px 16px; border-radius: 6px; background: #EDF2F7; margin-top: 12px; font-size: 14px; }
-    .download-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .dl-link { display: inline-block; padding: 6px 12px; background: #EDF2F7; color: var(--navy); text-decoration: none; border-radius: 6px; font-size: 13px; font-weight: 600; border: 1px solid #CBD5E0; }
-    .dl-link:hover { background: var(--blue); color: #fff; }
-  </style>
+  <title>Học Mở – AI Business Diagnostic Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header>
-    <h1>Học Mở – Business Diagnostic Agent</h1>
-    <p>DA301 Đề 08: Chẩn đoán doanh thu khóa học và tương tác học viên | Nhóm 6 (Yến · Duy · Ly · Hằng · Vi) | Single Source of Truth (Orchestrator + 4 Skills)</p>
-  </header>
-
-  <div class="container">
-    <!-- A. Giới thiệu & Hướng dẫn -->
-    <div class="card">
-      <h2>A. Giới thiệu & Hướng dẫn sử dụng</h2>
-      <p>Hệ thống <strong>Business Diagnostic Agent</strong> xử lý trực tiếp toàn bộ <strong>48.480 giao dịch thô</strong> và <strong>71.824 dòng sự kiện</strong> bằng Python thông qua <code>AnalyticsAgentOrchestrator</code> và 4 Skills chuẩn hóa (<code>SKL_01_DATA_PREP</code> → <code>SKL_02_EDA</code> → <code>SKL_03_KPI</code> → <code>SKL_04_DIAGNOSIS</code>) kèm 3 chốt kiểm tra Human-in-the-loop (<code>CONTINUE</code> / <code>WARN</code> / <code>HALT</code>).</p>
-      <p style="font-size:13px;color:#4A5568;"><strong>Hướng dẫn:</strong> (1) Chọn bộ dữ liệu chuẩn Đề 08 hoặc tải lên tệp CSV kiểm thử (tối đa 25MB, không ghi đè dữ liệu gốc); (2) Bấm <em>Kích hoạt Agent xử lý thực tế</em>; (3) Theo dõi trạng thái Checkpoint, xem KPI/Biểu đồ/Insight và tải xuống các tệp kết quả.</p>
-    </div>
-
-    <!-- B. Khu vực nhập dữ liệu & C. Thực thi Agent -->
-    <div class="card">
-      <h2>B & C. Nhập dữ liệu & Kích hoạt Agent xử lý thực tế</h2>
-      <div class="grid-2">
+  <!-- SIDEBAR ĐIỀU HƯỚNG CŨ (PASTEL MINIMALIST) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <div class="brand-dot">HM</div>
         <div>
-          <label><strong>1. Chọn nguồn dữ liệu xử lý:</strong></label><br/>
-          <select id="runMode" style="margin-top:6px;padding:8px;width:100%;border-radius:6px;border:1px solid #CBD5E0;">
-            <option value="historical_2025">Bộ dữ liệu lịch sử Đề 08 đầy đủ (48.480 dòng + 71.824 sự kiện – Full 4 Skills)</option>
-            <option value="replay_test">Lô kiểm thử nạp lại replay_batch.csv (1.050 dòng – 01/2026 trên bản sao trạng thái)</option>
-          </select>
-        </div>
-        <div>
-          <label><strong>2. Hoặc tải lên tệp CSV tùy chỉnh (kiểm tra schema 12 cột):</strong></label><br/>
-          <input type="file" id="csvUpload" accept=".csv" style="margin-top:6px;width:100%;" />
-          <div id="uploadMsg" style="font-size:12px;margin-top:4px;color:#4A5568;"></div>
+          <h1>HỌC MỞ</h1>
+          <p>AI Business Diagnostic Agent</p>
         </div>
       </div>
-      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <button class="btn" id="runBtn" onclick="triggerAgent()">Kích hoạt Agent xử lý thực tế</button>
-        <span id="runSpinner" class="hidden" style="font-weight:600;color:var(--blue);">Đang chạy Orchestrator & 4 Skills trên Backend Python...</span>
-      </div>
-      <div id="statusBox" class="status-bar hidden"></div>
     </div>
 
-    <!-- D. Khu vực xem kết quả -->
-    <div id="resultsArea" class="hidden">
-      <div class="card">
-        <h2>D1. Trạng thái Thực thi & Checkpoints (Human-in-the-loop)</h2>
-        <div id="checkpointTable"></div>
-      </div>
+    <div class="nav-section-label">Bắt đầu</div>
+    <ul class="nav-list">
+      <li class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Trang chủ</span>
+      </li>
+      <li class="nav-item" data-tab="upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Tải dữ liệu</span>
+      </li>
+      <li class="nav-item" data-tab="progress">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span>Tiến trình xử lý</span>
+      </li>
 
-      <div class="card" id="dqCard">
-        <h2>D2. Chất lượng dữ liệu & Đối soát (SKL_01_DATA_PREP)</h2>
-        <div class="grid-3" id="dqGrid"></div>
-      </div>
+      <div class="nav-section-label" style="padding-left:6px;">Kết quả &amp; Báo cáo</div>
+      <li class="nav-item" data-tab="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Kết quả tổng quan</span>
+      </li>
+      <li class="nav-item" data-tab="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Phân tích dữ liệu</span>
+      </li>
+      <li class="nav-item" data-tab="diagnosis">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Chẩn đoán kinh doanh</span>
+      </li>
+      <li class="nav-item" data-tab="quality">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>Chất lượng dữ liệu</span>
+      </li>
+      <li class="nav-item" data-tab="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+        <span>Tải báo cáo</span>
+      </li>
+    </ul>
 
-      <div class="card" id="kpiCard">
-        <h2>D3. 6 KPI trọng tâm & So sánh Q3 – Q4/2025 (SKL_03_KPI)</h2>
-        <div class="grid-3" id="kpiGrid"></div>
-      </div>
+    <div class="sidebar-footer">
+      <button class="glossary-trigger" onclick="openGlossary()">? Giải thích thuật ngữ</button>
+      <div id="sysHealthText">Đang kiểm tra trạng thái hệ thống...</div>
+    </div>
+  </aside>
 
-      <div class="card" id="decompCard">
-        <h2>D4. Phân rã biến động doanh thu Q4 – Q3/2025 & Biểu đồ thực tế (SKL_04_DIAGNOSIS)</h2>
-        <div id="decompTables"></div>
-        <div class="grid-2" id="chartsGrid"></div>
+  <!-- NỘI DUNG CHÍNH -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div class="topbar-title" id="topbarTitle">Trang chủ – Tổng quan</div>
       </div>
-
-      <div class="card" id="insightCard">
-        <h2>D5. 3 Insight định lượng & 2 Hành động quản trị</h2>
-        <div id="insightsContent"></div>
+      <div class="topbar-right">
+        <span id="activeRunBadge" class="badge badge-neutral">Chưa chọn phiên phân tích</span>
+        <button class="btn" onclick="switchTab('upload')">Bắt đầu phân tích</button>
       </div>
+    </header>
 
-      <!-- E. Tải xuống kết quả -->
-      <div class="card">
-        <h2>E. Tải xuống tệp kết quả thực tế (CSV, PNG, DOCX, JSON)</h2>
-        <div id="downloadsArea" class="download-list"></div>
+    <main class="content">
+      <!-- ==================== A. TRANG CHỦ (HERO THEO MẪU HEHE1128 · MÀU HỌC MỞ) ==================== -->
+      <section class="tab-section active" id="tab-home">
+        <div class="hero-minimal">
+          <div class="hero-min-inner">
+            <h1 class="hero-min-title">
+              Doanh thu rõ ràng<span class="hero-dot">.</span><br />
+              Chẩn đoán vững vàng<span class="hero-dot">.</span>
+            </h1>
+            <p class="hero-min-sub">
+              Kiểm tra, làm sạch và phân tích dữ liệu khóa học &amp; tương tác học viên Trung tâm Học Mở ngay trên trình duyệt. Duyệt kết quả trước khi xuất báo cáo.
+            </p>
+            <div class="hero-min-actions">
+              <button class="btn-pill-dark" onclick="switchTab('upload')">
+                Bắt đầu phân tích <span aria-hidden="true">↗</span>
+              </button>
+              <button class="btn-pill-light" onclick="startAnalysis('historical_2025', false)">
+                <span class="play-icon" aria-hidden="true">▷</span> Chạy dữ liệu Đề 08
+              </button>
+            </div>
+
+            <div class="hero-flow-diagram">
+              <svg class="hero-flow-arcs" viewBox="0 0 680 180" fill="none" aria-hidden="true">
+                <ellipse cx="340" cy="90" rx="285" ry="52" stroke="#dedbd2" stroke-width="1" transform="rotate(-7 340 90)" />
+                <ellipse cx="340" cy="90" rx="250" ry="60" stroke="#dedbd2" stroke-width="1" stroke-dasharray="4 4" transform="rotate(6 340 90)" />
+              </svg>
+
+              <div class="flow-node flow-node-side" onclick="switchTab('upload')" title="Tải & kiểm tra dữ liệu CSV">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                <span>CSV Đề 08</span>
+              </div>
+
+              <div class="flow-connector">
+                <span class="flow-dot flow-dot-rose"></span>
+                <span class="flow-line"></span>
+              </div>
+
+              <div class="flow-node flow-node-core" onclick="switchTab('progress')" title="Học Mở AI Agent · 4 Skills">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+                <div class="flow-core-status" id="heroStatusText">SẴN SÀNG</div>
+              </div>
+
+              <div class="flow-connector">
+                <span class="flow-line"></span>
+                <span class="flow-dot flow-dot-sage"></span>
+              </div>
+
+              <div class="flow-node flow-node-side" onclick="switchTab('reports')" title="Xem & tải báo cáo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span>Báo cáo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Tổng quan số liệu từ phiên phân tích gần nhất <span id="homeStatusBadge" class="badge badge-neutral">Đang sẵn sàng</span></h2>
+          <p class="card-subtitle">Hiển thị các chỉ số thực tế sau khi hoàn tất ít nhất một lần phân tích.</p>
+          <div class="grid-4" id="homeKpiCards">
+            <div class="kpi-card peach">
+              <div class="kpi-label">Chưa có dữ liệu phân tích</div>
+              <div class="kpi-val">—</div>
+              <p class="kpi-explain">Hãy bấm "Bắt đầu phân tích" để hệ thống xử lý dữ liệu thật của Trung tâm Học Mở.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Lịch sử các lần phân tích gần đây <button class="btn btn-outline" onclick="loadRunHistory(false)">Làm mới</button></h2>
+          <div class="table-wrap" id="runHistoryWrap"><p style="color:var(--slate-muted);">Chưa có phiên phân tích nào.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== B. TẢI DỮ LIỆU (3 BƯỚC) ==================== -->
+      <section class="tab-section" id="tab-upload">
+        <div class="card">
+          <h2>Tải dữ liệu hoạt động của Trung tâm Học Mở</h2>
+          <p class="card-subtitle">Bạn hãy tải lên bộ dữ liệu hoạt động của Trung tâm Học Mở. Hệ thống sẽ tự động kiểm tra trước khi phân tích.</p>
+          <div class="wizard-step">
+            <div class="wizard-step-header"><div class="guide-num" style="margin:0;">1</div><h3>Bước 1: Chọn dữ liệu</h3></div>
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('multiFileInput').click()">
+              <input type="file" id="multiFileInput" multiple accept=".csv" style="display:none;" />
+              <div style="font-size:15px;font-weight:700;color:var(--slate);">Kéo thả nhiều tệp CSV vào đây hoặc bấm để chọn từ máy tính</div>
+              <div style="font-size:12.5px;color:var(--slate-muted);margin-top:6px;">8 tệp lịch sử 2025: <strong>source_A.csv, source_B.csv, units.csv, items.csv, parties.csv, targets.csv, context.csv, events.csv</strong></div>
+            </div>
+            <div class="btn-row">
+              <label style="font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" id="useFallbackChk" checked onchange="refreshUploadStatus()" />
+                Sử dụng bộ dữ liệu mẫu của bài thực hành cho các tệp chưa tải lên
+              </label>
+              <button class="btn btn-outline" onclick="clearUploadSession()">Xóa tệp đã chọn</button>
+            </div>
+          </div>
+          <div class="wizard-step">
+            <div class="wizard-step-header"><div class="guide-num" style="margin:0;">2</div><h3>Bước 2: Kết quả kiểm tra tự động từng tệp</h3></div>
+            <div id="uploadFeedbackBox"></div>
+            <div class="table-wrap" id="uploadStatusTable"></div>
+          </div>
+          <div class="wizard-step" style="background:var(--peach-soft);border-color:var(--peach);">
+            <div class="wizard-step-header"><div class="guide-num" style="margin:0;background:#ffffff;">3</div><h3>Bước 3: Xác nhận và bắt đầu</h3></div>
+            <p id="uploadConfirmSummary" style="margin:0 0 14px;font-size:13.5px;color:var(--slate);">Hệ thống đang kiểm tra tính sẵn sàng của bộ dữ liệu...</p>
+            <div class="btn-row">
+              <button class="btn btn-lg" onclick="startAnalysis('historical_2025', true)">BẮT ĐẦU PHÂN TÍCH</button>
+              <button class="btn btn-outline" onclick="switchTab('home')">← Quay lại Trang chủ</button>
+            </div>
+          </div>
+          <div class="wizard-step" style="background:var(--sand-soft);">
+            <div class="wizard-step-header"><span class="badge badge-neutral">Khu vực kiểm thử riêng</span><h3>Kiểm thử nạp dữ liệu bổ sung (replay_batch.csv – tháng 01/2026)</h3></div>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--slate-muted);">Chạy trên bản sao độc lập để kiểm tra chống trùng lặp, <strong>không cộng vào lịch sử 2025</strong>.</p>
+            <button class="btn btn-outline" onclick="startAnalysis('replay_test', true)">Chạy kiểm thử nạp lại (replay_batch.csv)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== C. TIẾN TRÌNH XỬ LÝ ==================== -->
+      <section class="tab-section" id="tab-progress">
+        <div class="card">
+          <h2>Tiến trình phân tích dữ liệu <span id="liveStageBadge" class="badge badge-neutral">Đang chờ</span></h2>
+          <p class="card-subtitle" id="liveProgressText">Hệ thống cập nhật trực tiếp từng giai đoạn xử lý từ máy chủ.</p>
+          <div class="progress-track"><div class="progress-fill" id="liveProgressBar"></div></div>
+          <div class="stage-list">
+            <div class="stage-card" id="stage-SKL_01_DATA_PREP"><span class="badge badge-neutral" id="badge-SKL_01_DATA_PREP">Chờ xử lý</span><div class="stage-title">1. Kiểm tra và làm sạch dữ liệu</div><p class="stage-desc">Rà soát dữ liệu thiếu, trùng lặp, sai định dạng và ghép nối danh mục.</p><div class="stage-meta" id="time-SKL_01_DATA_PREP"></div></div>
+            <div class="stage-card" id="stage-SKL_02_EDA"><span class="badge badge-neutral" id="badge-SKL_02_EDA">Chờ xử lý</span><div class="stage-title">2. Khám phá và phân tích dữ liệu</div><p class="stage-desc">Đánh giá phân phối doanh thu, xu hướng tháng và tương quan ưu đãi – tham gia.</p><div class="stage-meta" id="time-SKL_02_EDA"></div></div>
+            <div class="stage-card" id="stage-SKL_03_KPI"><span class="badge badge-neutral" id="badge-SKL_03_KPI">Chờ xử lý</span><div class="stage-title">3. Tính toán chỉ số kinh doanh</div><p class="stage-desc">Tổng hợp doanh thu, lợi nhuận gộp, biên lợi nhuận và so sánh Q3 – Q4/2025.</p><div class="stage-meta" id="time-SKL_03_KPI"></div></div>
+            <div class="stage-card" id="stage-SKL_04_DIAGNOSIS"><span class="badge badge-neutral" id="badge-SKL_04_DIAGNOSIS">Chờ xử lý</span><div class="stage-title">4. Chẩn đoán và đề xuất giải pháp</div><p class="stage-desc">Phân rã biến động doanh thu theo kênh, nhóm khóa và tổng hợp đề xuất.</p><div class="stage-meta" id="time-SKL_04_DIAGNOSIS"></div></div>
+          </div>
+          <div id="hitlAlertsBox" style="margin-top:16px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-sage" id="goToOverviewBtn" onclick="switchTab('overview')" disabled>Xem kết quả tổng quan →</button>
+            <button class="btn btn-outline" onclick="switchTab('upload')">← Quay lại Tải dữ liệu</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Các điểm kiểm soát an toàn dữ liệu</h2>
+          <div class="table-wrap" id="checkpointsTableWrap"><p style="color:var(--slate-muted);">Chưa có dữ liệu kiểm soát.</p></div>
+        </div>
+      </section>
+
+      <!-- ==================== D. KẾT QUẢ TỔNG QUAN ==================== -->
+      <section class="tab-section" id="tab-overview">
+        <div class="card">
+          <h2>Kết quả kinh doanh tổng quan (So sánh Quý III &amp; Quý IV năm 2025)</h2>
+          <p class="card-subtitle">Tất cả chỉ số được tính trên các lượt đăng ký đã hoàn tất theo đúng quy tắc của Trung tâm Học Mở.</p>
+          <div class="grid-3" id="overviewKpiCards"></div>
+          <div class="btn-row">
+            <button class="btn" onclick="switchTab('diagnosis')">Xem chẩn đoán nguyên nhân →</button>
+            <button class="btn btn-outline" onclick="switchTab('analytics')">Xem biểu đồ chi tiết</button>
+            <button class="btn btn-outline" onclick="switchTab('reports')">Tải báo cáo Word / CSV</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Tra cứu nhanh theo bộ lọc (Tính lại trực tiếp từ dữ liệu thật)</h2>
+          <div class="filter-bar">
+            <div><label>Quý</label><select id="fltQuarter"><option value="ALL">Cả năm 2025</option></select></div>
+            <div><label>Kênh tuyển sinh</label><select id="fltChannel"><option value="ALL">Tất cả các kênh</option></select></div>
+            <div><label>Nhóm khóa học</label><select id="fltCategory"><option value="ALL">Tất cả nhóm khóa</option></select></div>
+            <div><label>Cơ sở</label><select id="fltCampus"><option value="ALL">Tất cả 30 cơ sở</option></select></div>
+            <button class="btn" onclick="applyDynamicFilter()">Xem kết quả lọc</button>
+            <button class="btn btn-outline" onclick="resetFilters()">Đặt lại</button>
+          </div>
+          <div class="grid-4" id="filteredKpiCards"></div>
+        </div>
+      </section>
+
+      <!-- ==================== E. PHÂN TÍCH DỮ LIỆU ==================== -->
+      <section class="tab-section" id="tab-analytics">
+        <div class="card">
+          <h2>Phân tích dữ liệu chi tiết</h2>
+          <div class="pill-nav" id="analyticsPills">
+            <button class="pill-btn active" data-panel="a-monthly">1. Xu hướng theo tháng</button>
+            <button class="pill-btn" data-panel="a-q3q4">2. So sánh Quý III &amp; IV</button>
+            <button class="pill-btn" data-panel="a-channel">3. Theo kênh tuyển sinh</button>
+            <button class="pill-btn" data-panel="a-category">4. Theo nhóm khóa học</button>
+            <button class="pill-btn" data-panel="a-campus">5. Theo khu vực &amp; cơ sở</button>
+            <button class="pill-btn" data-panel="a-attendance">6. Mức độ tham gia học</button>
+            <button class="pill-btn" data-panel="a-discount">7. Chiết khấu &amp; tham gia</button>
+            <button class="pill-btn" data-panel="a-outliers">8. Đơn giá trị lớn (Ngoại lai)</button>
+          </div>
+          <div class="sub-panel active" id="panel-a-monthly"></div>
+          <div class="sub-panel" id="panel-a-q3q4"></div>
+          <div class="sub-panel" id="panel-a-channel"></div>
+          <div class="sub-panel" id="panel-a-category"></div>
+          <div class="sub-panel" id="panel-a-campus"></div>
+          <div class="sub-panel" id="panel-a-attendance"></div>
+          <div class="sub-panel" id="panel-a-discount"></div>
+          <div class="sub-panel" id="panel-a-outliers"></div>
+        </div>
+      </section>
+
+      <!-- ==================== F. CHẨN ĐOÁN KINH DOANH ==================== -->
+      <section class="tab-section" id="tab-diagnosis">
+        <div class="card card-peach">
+          <h2>Phát hiện chính về biến động doanh thu Quý III – Quý IV năm 2025</h2>
+          <p style="margin:0;font-size:13.5px;">Trả lời trực tiếp câu hỏi quản trị: <strong>Cơ sở, kênh tuyển sinh và nhóm khóa học nào đóng góp vào sự thay đổi doanh thu ghi nhận giữa quý III và quý IV?</strong></p>
+        </div>
+        <div class="card"><h2>3 Phát hiện quan trọng có số liệu chứng minh</h2><div id="insightsWrap"></div></div>
+        <div class="card"><h2>Đề xuất hành động quản trị</h2><div id="actionsWrap"></div></div>
+        <div class="card"><h2>Kết quả kiểm định thống kê các giả thuyết</h2><div class="table-wrap" id="hypothesesWrap"></div></div>
+      </section>
+
+      <!-- ==================== G. CHẤT LƯỢNG DỮ LIỆU ==================== -->
+      <section class="tab-section" id="tab-quality">
+        <div class="card">
+          <h2>Chất lượng và độ tin cậy của dữ liệu</h2>
+          <div class="grid-3" id="dqCards"></div>
+          <div class="notice notice-peach" id="dqExplainNote"></div>
+        </div>
+        <div class="card"><h2>Chi tiết lý do cách ly dữ liệu không hợp lệ</h2><div class="table-wrap" id="quarantineReasonsWrap"></div></div>
+        <div class="card"><h2>Kiểm tra đối soát khi ghép nối các bảng dữ liệu</h2><div class="table-wrap" id="joinValTableWrap"></div></div>
+      </section>
+
+      <!-- ==================== H. TẢI BÁO CÁO ==================== -->
+      <section class="tab-section" id="tab-reports">
+        <div class="card">
+          <h2>Tải xuống báo cáo và tệp kết quả</h2>
+          <div class="table-wrap" id="reportsTableWrap"><p style="color:var(--slate-muted);">Chưa có tệp báo cáo nào.</p></div>
+          <details class="admin-box">
+            <summary>Thông tin kỹ thuật &amp; Nhật ký chạy hệ thống (dành cho người quản trị)</summary>
+            <div id="adminTechMeta" style="font-size:12.5px;margin-top:8px;color:var(--slate-muted);"></div>
+            <div class="log-box" id="logViewer">Chưa có nhật ký chạy.</div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL GIẢI THÍCH THUẬT NGỮ -->
+  <div class="modal-backdrop" id="glossaryModal" onclick="if(event.target===this) closeGlossary()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;font-size:18px;color:var(--slate);">Giải thích nhanh các thuật ngữ</h2>
+        <button class="btn btn-outline" style="padding:5px 12px;" onclick="closeGlossary()">Đóng</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Thuật ngữ</th><th>Ý nghĩa dễ hiểu</th></tr>
+          <tr><td><strong>Doanh thu ghi nhận</strong></td><td>Tổng học phí thực thu sau giảm giá của các lượt đăng ký đã hoàn tất.</td></tr>
+          <tr><td><strong>Lợi nhuận gộp</strong></td><td>Doanh thu ghi nhận trừ đi chi phí trực tiếp của khóa học.</td></tr>
+          <tr><td><strong>Biên lợi nhuận gộp (%)</strong></td><td>Tỷ lệ lợi nhuận gộp trên tổng doanh thu.</td></tr>
+          <tr><td><strong>Đơn giá trị lớn (Ngoại lai hợp lệ)</strong></td><td>Đơn đăng ký số lượng suất học lớn nhưng hoàn toàn hợp lệ, được giữ nguyên.</td></tr>
+          <tr><td><strong>Đối soát dữ liệu</strong></td><td>Tổng dòng đầu vào = Dòng hợp lệ + Dòng cách ly + Dòng trùng lặp (lệch 0).</td></tr>
+        </table>
       </div>
     </div>
   </div>
 
-  <script>
-    const API_BASE = window.AGENT_API_BASE || '';
-    let uploadedId = null;
-
-    document.getElementById('csvUpload').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      const msgEl = document.getElementById('uploadMsg');
-      uploadedId = null;
-      if (!file) { msgEl.textContent = ''; return; }
-      if (!file.name.toLowerCase().endsWith('.csv')) {
-        msgEl.innerHTML = '<span style="color:#C53030">Lỗi: Chỉ chấp nhận tệp định dạng .csv</span>';
-        return;
-      }
-      const text = await file.text();
-      msgEl.textContent = 'Đang kiểm tra schema trên backend...';
-      const resp = await fetch(`${API_BASE}/api/v1/upload`, {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ filename: file.name, content: text })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        msgEl.innerHTML = `<span style="color:#C53030">${data.error || 'Lỗi tải tệp'}</span>`;
-        return;
-      }
-      uploadedId = data.upload_id;
-      msgEl.innerHTML = data.schema_valid
-        ? `<span style="color:#2F855A">✓ ${data.message} (ID: ${data.upload_id})</span>`
-        : `<span style="color:#D97706">⚠ ${data.message} (ID: ${data.upload_id})</span>`;
-    });
-
-    function fmtNum(v) { return v == null ? 'NA' : Number(v).toLocaleString('vi-VN'); }
-
-    async function triggerAgent() {
-      const btn = document.getElementById('runBtn');
-      const spin = document.getElementById('runSpinner');
-      const statusBox = document.getElementById('statusBox');
-      btn.disabled = true; spin.classList.remove('hidden'); statusBox.classList.add('hidden');
-
-      try {
-        const mode = document.getElementById('runMode').value;
-        const resp = await fetch(`${API_BASE}/api/v1/runs`, {
-          method: 'POST', headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ run_mode: mode, upload_id: uploadedId })
-        });
-        const data = await resp.json();
-        renderResults(data);
-      } catch (err) {
-        statusBox.classList.remove('hidden');
-        statusBox.innerHTML = `<span class="badge badge-FAILED">LỖI KẾT NỐI</span> ${err.message}`;
-      } finally {
-        btn.disabled = false; spin.classList.add('hidden');
-      }
-    }
-
-    function renderResults(data) {
-      const st = data.state || {};
-      const statusBox = document.getElementById('statusBox');
-      statusBox.classList.remove('hidden');
-      statusBox.innerHTML = `
-        <strong>Run ID:</strong> <code>${st.run_id || ''}</code> |
-        <strong>Trạng thái:</strong> <span class="badge badge-${st.status}">${st.status}</span> |
-        <strong>Thời gian thực thi thực tế:</strong> ${fmtNum(st.total_duration_ms)} ms |
-        <strong>Skills hoàn tất:</strong> ${(st.completed_skills || []).join(' → ') || 'Chưa có'}
-        ${(st.errors && st.errors.length) ? `<div style="color:#C53030;margin-top:6px;"><strong>Lỗi HALT:</strong> ${st.errors.join('; ')}</div>` : ''}
-      `;
-
-      document.getElementById('resultsArea').classList.remove('hidden');
-
-      // Checkpoints
-      const cps = st.checkpoints || [];
-      document.getElementById('checkpointTable').innerHTML = cps.length ? `
-        <table><tr><th>Checkpoint</th><th>Quyết định</th><th>Thông tin chi tiết</th></tr>
-        ${cps.map(c => `<tr><td>${c.checkpoint_id}</td><td><span class="badge badge-${c.decision}">${c.decision}</span></td><td>${c.message}</td></tr>`).join('')}
-        </table>` : '<p>Không có dữ liệu checkpoint.</p>';
-
-      // Data Quality
-      const dq = data.data_quality && data.data_quality.reconciliation;
-      document.getElementById('dqCard').classList.toggle('hidden', !dq);
-      if (dq) {
-        document.getElementById('dqGrid').innerHTML = `
-          <div class="kpi-box"><div class="label">Tổng dòng đầu vào</div><div class="val">${fmtNum(dq.raw_rows)}</div><div class="sub">Đối soát khớp: ${dq.row_balance_ok ? 'PASS (Lệch 0)' : 'FAIL'}</div></div>
-          <div class="kpi-box"><div class="label">Dòng sạch / Cách ly / Trùng</div><div class="val">${fmtNum(dq.clean_rows)} / ${fmtNum(dq.quarantine_rows)} / ${fmtNum(dq.duplicate_rows)}</div><div class="sub">Xung đột trùng mã: ${dq.conflicting_duplicate_groups || 0}</div></div>
-          <div class="kpi-box"><div class="label">Doanh thu ghi nhận</div><div class="val">${(dq.clean_total_revenue_vnd / 1e9).toFixed(2)} tỷ VNĐ</div><div class="sub">Bảo toàn phép nối: ${dq.join_revenue_preserved ? 'PASS 100%' : 'FAIL'}</div></div>
-        `;
-      }
-
-      // KPIs
-      const kpi = data.kpi_overall;
-      document.getElementById('kpiCard').classList.toggle('hidden', !kpi);
-      if (kpi) {
-        const q3 = kpi.q3_2025, q4 = kpi.q4_2025;
-        document.getElementById('kpiGrid').innerHTML = `
-          <div class="kpi-box"><div class="label">Doanh thu Q4 vs Q3</div><div class="val">${(q4.revenue_vnd/1e9).toFixed(2)} tỷ</div><div class="sub">Q3: ${(q3.revenue_vnd/1e9).toFixed(2)} tỷ (${((q4.revenue_vnd-q3.revenue_vnd)/q3.revenue_vnd*100).toFixed(2)}%)</div></div>
-          <div class="kpi-box"><div class="label">Lợi nhuận gộp Q4 vs Q3</div><div class="val">${(q4.gross_profit_vnd/1e9).toFixed(2)} tỷ</div><div class="sub">Q3: ${(q3.gross_profit_vnd/1e9).toFixed(2)} tỷ (${((q4.gross_profit_vnd-q3.gross_profit_vnd)/q3.gross_profit_vnd*100).toFixed(2)}%)</div></div>
-          <div class="kpi-box"><div class="label">Biên LN gộp Q4 vs Q3</div><div class="val">${q4.gross_margin_pct.toFixed(2)}%</div><div class="sub">Q3: ${q3.gross_margin_pct.toFixed(2)}% (${(q4.gross_margin_pct-q3.gross_margin_pct).toFixed(2)} đpt)</div></div>
-          <div class="kpi-box"><div class="label">AOV (COMPLETED)</div><div class="val">${(q4.aov_vnd/1e6).toFixed(2)} tr VNĐ</div><div class="sub">Q3: ${(q3.aov_vnd/1e6).toFixed(2)} tr VNĐ (+${((q4.aov_vnd-q3.aov_vnd)/q3.aov_vnd*100).toFixed(2)}%)</div></div>
-          <div class="kpi-box"><div class="label">Hoàn thành chỉ tiêu</div><div class="val">${q4.target_attainment_pct.toFixed(2)}%</div><div class="sub">Q3: ${q3.target_attainment_pct.toFixed(2)}%</div></div>
-          <div class="kpi-box"><div class="label">Tỷ lệ tham gia TB</div><div class="val">${q4.attendance_pct_mean.toFixed(2)}%</div><div class="sub">Q3: ${q3.attendance_pct_mean.toFixed(2)}% (COMPLETED)</div></div>
-        `;
-      }
-
-      // Decomposition & Charts
-      const dec = data.revenue_decomposition;
-      document.getElementById('decompCard').classList.toggle('hidden', !dec);
-      if (dec) {
-        document.getElementById('decompTables').innerHTML = `
-          <table><tr><th>Kênh tuyển sinh</th><th>Q3 (VNĐ)</th><th>Q4 (VNĐ)</th><th>Biến động (VNĐ)</th><th>% Thay đổi</th></tr>
-          ${dec.by_channel.map(r => `<tr><td><strong>${r.channel}</strong></td><td>${fmtNum(r.q3_revenue_vnd)}</td><td>${fmtNum(r.q4_revenue_vnd)}</td><td>${fmtNum(r.delta_revenue_vnd)}</td><td>${r.pct_change_pct}%</td></tr>`).join('')}
-          </table>`;
-        const pngs = (data.downloads || []).filter(d => d.path.endsWith('.png'));
-        document.getElementById('chartsGrid').innerHTML = pngs.map(p => `
-          <div><div style="font-size:12px;font-weight:600;margin-top:8px;">${p.name}</div>
-          <img class="chart-img" src="${API_BASE}/api/v1/runs/${st.run_id}/download/${p.path}" alt="${p.name}" /></div>`).join('');
-      }
-
-      // Insights & Actions
-      const diag = data.diagnosis;
-      document.getElementById('insightCard').classList.toggle('hidden', !diag);
-      if (diag) {
-        document.getElementById('insightsContent').innerHTML = `
-          <h3>3 Insight định lượng</h3>
-          ${diag.insights.map(i => `<p><strong>${i.insight_id}: ${i.title}</strong><br/>${i.quantitative_evidence}</p>`).join('')}
-          <h3>2 Hành động quản trị</h3>
-          ${diag.management_actions.map(a => `<p><strong>${a.action_id}: ${a.action_name}</strong><br/><em>Đối tượng:</em> ${a.target_audience}<br/><em>KPI theo dõi:</em> ${a.tracking_kpis}</p>`).join('')}
-        `;
-      }
-
-      // Downloads
-      document.getElementById('downloadsArea').innerHTML = (data.downloads || []).map(d =>
-        `<a class="dl-link" href="${API_BASE}/api/v1/runs/${st.run_id}/download/${d.path}" target="_blank">⬇ ${d.name} (${(d.bytes/1024).toFixed(1)} KB)</a>`
-      ).join('');
-    }
-  </script>
+  <script src="/app.js"></script>
 </body>
 </html>

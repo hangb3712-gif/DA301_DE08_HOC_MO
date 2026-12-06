@@ -10,6 +10,9 @@ __pycache__/
 # Temporary web runs & uploads (generated at runtime)
 DA301_DE08_HOC_MO/data/outputs/web_runs/
 DA301_DE08_HOC_MO/data/outputs/web_uploads/
+DA301_DE08_HOC_MO/website/run_outputs/
+DA301_DE08_HOC_MO/website/uploads/
+DA301_DE08_HOC_MO/website/logs/
 DA301_DE08_HOC_MO/05_TASK_5_TESTING_DEPLOYMENT/_tmp_err/
 
 # OS & Editor files

@@ -1,0 +1,105 @@
+{
+  "total_tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "duration_ms": 19097,
+  "latest_verified_run_id": "run_20261206_102631_53fdec",
+  "results": [
+    {
+      "id": 1,
+      "test": "Mở trang chủ & tải tài nguyên tĩnh",
+      "status": "PASS",
+      "detail": "HTML=26,948B, CSS=21,039B, JS=33,289B"
+    },
+    {
+      "id": 2,
+      "test": "Upload nhiều file CSV hợp lệ",
+      "status": "PASS",
+      "detail": "uploaded=2, ready=True"
+    },
+    {
+      "id": 3,
+      "test": "Phát hiện file bắt buộc bị thiếu",
+      "status": "PASS",
+      "detail": "missing=6 files: ['source_A.csv', 'source_B.csv', 'parties.csv', 'targets.csv']"
+    },
+    {
+      "id": 4,
+      "test": "Phát hiện thiếu cột bắt buộc & kích hoạt HALT",
+      "status": "PASS",
+      "detail": "http=422, hitl=HALT, err=[\"ERR_MISSING_REQUIRED_COLUMN: Tệp source_A.csv thiếu cột bắt buộc: ['course_id', 'learner_id', 'channel', 'quantity', 'unit_price', 'unit_cost', 'discount_rate', 'status', 'attendance_pct']. Dừng xử lý và giữ nguyên kết quả hợp lệ trước đó.\"]"
+    },
+    {
+      "id": 5,
+      "test": "Chạy thực tế SKL_01_DATA_PREP (48.480 dòng + 71.824 sự kiện)",
+      "status": "PASS",
+      "detail": "clean=45,120, diff=0"
+    },
+    {
+      "id": 6,
+      "test": "Chạy thực tế SKL_02_EDA",
+      "status": "PASS",
+      "detail": "N=39,754, Spearman=0.006832"
+    },
+    {
+      "id": 7,
+      "test": "Chạy thực tế SKL_03_KPI",
+      "status": "PASS",
+      "detail": "rev=465,720,850,973 VND, GM=44.0835%"
+    },
+    {
+      "id": 8,
+      "test": "Chạy thực tế SKL_04_DIAGNOSIS",
+      "status": "PASS",
+      "detail": "delta=+2,316,746,530 VND, 3 insights + 2 actions"
+    },
+    {
+      "id": 9,
+      "test": "Orchestrator điều phối đúng thứ tự 4 Skills",
+      "status": "PASS",
+      "detail": "order=SKL_01_DATA_PREP -> SKL_02_EDA -> SKL_03_KPI -> SKL_04_DIAGNOSIS, total=14021ms"
+    },
+    {
+      "id": 10,
+      "test": "Hiển thị đủ cơ chế CONTINUE / WARN / HALT",
+      "status": "PASS",
+      "detail": "full_run_decisions=['CONTINUE', 'WARN'], bad_col=HALT"
+    },
+    {
+      "id": 11,
+      "test": "Dashboard số liệu thật & Bộ lọc động Backend",
+      "status": "PASS",
+      "detail": "Q4 PARTNER rev=31,791,188,662 VND (khớp 100% Task 4)"
+    },
+    {
+      "id": 12,
+      "test": "Hiển thị & tải biểu đồ PNG thật (8 biểu đồ)",
+      "status": "PASS",
+      "detail": "charts_count=8, sample=chart_01_revenue_distribution.png (258,612B)"
+    },
+    {
+      "id": 13,
+      "test": "Tải xuống tệp CSV thực tế (clean.csv)",
+      "status": "PASS",
+      "detail": "clean.csv = 7,616,462 bytes"
+    },
+    {
+      "id": 14,
+      "test": "Tải xuống báo cáo tổng hợp DOCX sinh theo phiên",
+      "status": "PASS",
+      "detail": "HocMo_Diagnostic_Report_run_20261206_102631_53fdec.docx = 704,886 bytes (valid OOXML)"
+    },
+    {
+      "id": 15,
+      "test": "Dữ liệu gốc nguyên vẹn 100% (SHA-256 manifest.json)",
+      "status": "PASS",
+      "detail": "9/9 raw CSV SHA-256 verified=True"
+    },
+    {
+      "id": 16,
+      "test": "Chạy phiên mới (replay) không ghi đè kết quả phiên cũ",
+      "status": "PASS",
+      "detail": "run1=run_20261206_102631_53fdec preserved; run2=run_20261206_102645_410528 (COMPLETED)"
+    }
+  ]
+}
