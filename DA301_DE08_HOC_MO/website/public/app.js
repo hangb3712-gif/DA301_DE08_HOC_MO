@@ -166,6 +166,31 @@ async function startAnalysis(runMode, useSession) {
     const d = await resp.json();
     currentRunId = d.run_id;
     document.getElementById('activeRunBadge').textContent = `Phiên: ${currentRunId}`;
+    // If backend returned full synchronous results (e.g. Vercel serverless), render immediately!
+    if (d.state && d.state.status && d.state.status !== 'RUNNING') {
+      renderAllViews(d);
+      document.getElementById('liveProgressBar').style.width = d.state.status === 'COMPLETED' ? '100%' : '25%';
+      const stageBadge = document.getElementById('liveStageBadge');
+      if (d.state.status === 'COMPLETED') {
+        stageBadge.className = d.state.hitl_status === 'WARN' ? 'badge badge-warn' : 'badge badge-ok';
+        stageBadge.textContent = d.state.hitl_status === 'WARN' ? 'Hoàn thành (Có lưu ý)' : 'Hoàn thành';
+        document.getElementById('heroStatusText').textContent = 'HOÀN TẤT';
+        document.getElementById('liveProgressText').textContent = `Đã phân tích xong trong ${(d.state.total_duration_ms / 1000).toFixed(1)} giây.`;
+        document.getElementById('goToOverviewBtn').disabled = false;
+        ['SKL_01_DATA_PREP', 'SKL_02_EDA', 'SKL_03_KPI', 'SKL_04_DIAGNOSIS'].forEach(id => {
+          const card = document.getElementById('stage-' + id);
+          const badge = document.getElementById('badge-' + id);
+          if ((d.state.completed_skills || []).includes(id)) {
+            card.classList.add('done'); badge.className = 'badge badge-ok'; badge.textContent = 'Hoàn thành';
+          }
+        });
+      } else {
+        stageBadge.className = 'badge badge-err'; stageBadge.textContent = 'Đã tạm dừng';
+        document.getElementById('heroStatusText').textContent = 'TẠM DỪNG';
+      }
+      await loadRunHistory(false);
+      return;
+    }
     if (pollTimer) clearInterval(pollTimer);
     pollTimer = setInterval(() => pollRunStatus(currentRunId), 900);
     await pollRunStatus(currentRunId);
