@@ -9,6 +9,8 @@ DA301_DE08_HOC_MO/website/run_outputs/
 DA301_DE08_HOC_MO/website/uploads/
 DA301_DE08_HOC_MO/website/logs/
 DA301_DE08_HOC_MO/website/tests/
+DA301_DE08_HOC_MO/generate_presentation.py
+*.pptx
 __pycache__/
 *.pyc
 .venv/
