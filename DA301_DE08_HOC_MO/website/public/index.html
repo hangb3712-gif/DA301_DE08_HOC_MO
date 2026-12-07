@@ -294,7 +294,10 @@
       <section class="tab-section" id="tab-reports">
         <div class="card">
           <h2>Tải xuống báo cáo và tệp kết quả</h2>
-          <div class="table-wrap" id="reportsTableWrap"><p style="color:var(--slate-muted);">Chưa có tệp báo cáo nào.</p></div>
+          <div class="table-wrap" id="reportsTableWrap">
+            <p style="color:var(--slate-muted);margin-bottom:12px;">Chưa có tệp báo cáo nào trong phiên hiện tại. Hãy chạy phân tích dữ liệu Đề 08 để tạo báo cáo Word (.docx), bảng CSV và biểu đồ PNG.</p>
+            <button class="btn btn-primary" onclick="startAgentRun('historical_2025', false)">Chạy phân tích &amp; Tạo báo cáo ngay</button>
+          </div>
           <details class="admin-box">
             <summary>Thông tin kỹ thuật &amp; Nhật ký chạy hệ thống (dành cho người quản trị)</summary>
             <div id="adminTechMeta" style="font-size:12.5px;margin-top:8px;color:var(--slate-muted);"></div>

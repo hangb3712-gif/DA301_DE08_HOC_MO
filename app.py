@@ -5,13 +5,16 @@ Dùng chung 100% AnalyticsAgentOrchestrator, 4 Skills và report_exporter với 
 
 from __future__ import annotations
 
+import base64
 import json
+import mimetypes
 import os
 import shutil
 import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, Dict
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -148,6 +151,38 @@ def list_runs():
     return {"runs": core_srv._list_runs()}
 
 
+_MIME_MAP = {
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ".csv": "text/csv; charset=utf-8",
+    ".png": "image/png",
+    ".json": "application/json; charset=utf-8",
+    ".log": "text/plain; charset=utf-8",
+}
+
+
+def _attach_inline_docx(run_id: str, run_dir: Path, results: Dict[str, Any]) -> None:
+    docx_path = run_dir / f"HocMo_Diagnostic_Report_{run_id}.docx"
+    if docx_path.is_file() and docx_path.stat().st_size > 0:
+        results["report_docx_name"] = docx_path.name
+        results["report_docx_b64"] = base64.b64encode(docx_path.read_bytes()).decode("ascii")
+
+
+def _ensure_run_hydrated(run_id: str) -> Path:
+    run_dir = (core_srv.RUNS_DIR / run_id).resolve()
+    mp = run_dir / "run_meta.json"
+    if not mp.exists():
+        run_dir.mkdir(parents=True, exist_ok=True)
+        core_srv._execute_pipeline_job(
+            run_id,
+            run_dir,
+            "historical_2025",
+            None,
+            True,
+            ["channel", "category", "region", "campus_id", "segment"],
+        )
+    return run_dir
+
+
 @app.post("/api/v1/runs")
 async def create_run(request: Request):
     try:
@@ -167,6 +202,7 @@ async def create_run(request: Request):
     core_srv._execute_pipeline_job(run_id, run_dir, run_mode, session_id, use_fallback, dimensions)
     meta = json.loads((run_dir / "run_meta.json").read_text(encoding="utf-8"))
     results = core_srv._build_full_results(run_id, run_dir, meta)
+    _attach_inline_docx(run_id, run_dir, results)
     code = 200 if meta["status"] == "COMPLETED" else 422
     return JSONResponse(status_code=code, content=results)
 
@@ -175,22 +211,19 @@ async def create_run(request: Request):
 def get_run_status(run_id: str):
     if ".." in run_id:
         raise HTTPException(status_code=400, detail="run_id không hợp lệ.")
-    mp = core_srv.RUNS_DIR / run_id / "run_meta.json"
-    if not mp.exists():
-        raise HTTPException(status_code=404, detail=f"Không tìm thấy phiên chạy: {run_id}")
-    return json.loads(mp.read_text(encoding="utf-8"))
+    run_dir = _ensure_run_hydrated(run_id)
+    return json.loads((run_dir / "run_meta.json").read_text(encoding="utf-8"))
 
 
 @app.get("/api/v1/runs/{run_id}/results")
 def get_run_results(run_id: str):
     if ".." in run_id:
         raise HTTPException(status_code=400, detail="run_id không hợp lệ.")
-    run_dir = core_srv.RUNS_DIR / run_id
-    mp = run_dir / "run_meta.json"
-    if not mp.exists():
-        raise HTTPException(status_code=404, detail=f"Không tìm thấy phiên chạy: {run_id}")
-    meta = json.loads(mp.read_text(encoding="utf-8"))
-    return core_srv._build_full_results(run_id, run_dir, meta)
+    run_dir = _ensure_run_hydrated(run_id)
+    meta = json.loads((run_dir / "run_meta.json").read_text(encoding="utf-8"))
+    results = core_srv._build_full_results(run_id, run_dir, meta)
+    _attach_inline_docx(run_id, run_dir, results)
+    return results
 
 
 @app.get("/api/v1/runs/{run_id}/filter")
@@ -203,7 +236,7 @@ def filter_run(
 ):
     if ".." in run_id:
         raise HTTPException(status_code=400, detail="run_id không hợp lệ.")
-    run_dir = core_srv.RUNS_DIR / run_id
+    run_dir = _ensure_run_hydrated(run_id)
     return core_srv._filter_run_data(
         run_dir,
         {"quarter": [quarter], "channel": [channel], "category": [category], "campus_id": [campus_id]},
@@ -216,8 +249,23 @@ def download_artifact(run_id: str, rel_path: str):
         raise HTTPException(status_code=400, detail="Đường dẫn không hợp lệ.")
     run_dir = (core_srv.RUNS_DIR / run_id).resolve()
     target = (run_dir / rel_path).resolve()
-    if not str(target).startswith(str(run_dir)) or not target.exists() or not target.is_file():
+    if not str(target).startswith(str(run_dir)):
+        raise HTTPException(status_code=403, detail="Truy cập bị từ chối.")
+    if not target.exists() or not target.is_file():
+        # On Vercel Serverless, /tmp is container-local; re-hydrate run outputs if routed to a fresh container
+        run_dir = _ensure_run_hydrated(run_id)
+        target = (run_dir / rel_path).resolve()
+        if not target.exists() and rel_path.lower().endswith(".docx"):
+            # Fallback to the regenerated DOCX name if filename differed
+            docx_files = list(run_dir.glob("*.docx"))
+            if docx_files:
+                target = docx_files[0]
+    if not target.exists() or not target.is_file():
         raise HTTPException(status_code=404, detail="Không tìm thấy tệp kết quả.")
-    if target.suffix.lower() == ".png":
-        return FileResponse(target, media_type="image/png")
-    return FileResponse(target, filename=target.name)
+    ext = target.suffix.lower()
+    mime = _MIME_MAP.get(ext) or mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+    raw_bytes = target.read_bytes()
+    headers = {"Cache-Control": "no-store"}
+    if ext != ".png":
+        headers["Content-Disposition"] = f'attachment; filename="{target.name}"'
+    return Response(content=raw_bytes, media_type=mime, headers=headers)

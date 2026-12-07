@@ -2,6 +2,24 @@ const API_BASE = window.AGENT_API_BASE || '';
 let currentSessionId = 'sess_' + Math.random().toString(36).slice(2, 10);
 let currentRunId = null;
 let pollTimer = null;
+let latestReportDocx = null;
+
+function downloadBase64Docx() {
+  if (!latestReportDocx || !latestReportDocx.b64) return false;
+  const bin = atob(latestReportDocx.b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = latestReportDocx.name || 'HocMo_Diagnostic_Report.docx';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  return true;
+}
 
 const TAB_TITLES = {
   home: 'Trang chủ – Tổng quan',
@@ -363,8 +381,30 @@ function renderAllViews(data) {
     document.getElementById('joinValTableWrap').innerHTML = `<table><tr><th>Bước ghép nối</th><th>Dòng sau</th><th>Doanh thu (VNĐ)</th><th>Kết quả</th></tr>${jv.map(j => `<tr><td>${j.join_step}</td><td>${fmt(j.rows_after)}</td><td>${fmt(j.revenue_after_vnd)}</td><td><span class="badge badge-${j.validation_passed ? 'ok' : 'err'}">${j.validation_passed ? 'An toàn' : 'Lệch'}</span></td></tr>`).join('')}</table>`;
   }
 
+  if (data.report_docx_b64) {
+    latestReportDocx = { name: data.report_docx_name || `HocMo_Diagnostic_Report_${data.run_id}.docx`, b64: data.report_docx_b64 };
+  } else {
+    latestReportDocx = null;
+  }
+
   const dls = (data.downloads || []).filter(f => ['docx', 'csv', 'png'].includes(f.ext));
-  document.getElementById('reportsTableWrap').innerHTML = dls.length ? `<table><tr><th>Tên tệp kết quả</th><th>Loại</th><th>Dung lượng</th><th>Tải xuống</th></tr>${dls.map(f => `<tr><td><strong>${f.name}</strong></td><td><span class="badge badge-neutral">${f.ext.toUpperCase()}</span></td><td>${(f.bytes / 1024).toFixed(1)} KB</td><td><a class="btn btn-outline" style="padding:5px 12px;font-size:12px;text-decoration:none;" href="${API_BASE}/api/v1/runs/${data.run_id}/download/${f.path}" target="_blank">Tải xuống</a></td></tr>`).join('')}</table>` : '';
+  const docxFile = dls.find(f => f.ext === 'docx');
+  const primaryDocxBanner = docxFile
+    ? `<div class="notice notice-ok" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+         <div><strong>Báo cáo tổng hợp Word (.docx) đã sẵn sàng</strong> — Gồm đầy đủ bảng đối soát, EDA, KPI Q3–Q4, phân rã doanh thu, 4 biểu đồ và 2 hành động quản trị (${(docxFile.bytes / 1024).toFixed(1)} KB).</div>
+         ${latestReportDocx
+           ? `<button class="btn btn-primary" onclick="downloadBase64Docx()">Tải Báo cáo Word (.docx)</button>`
+           : `<a class="btn btn-primary" style="text-decoration:none;" href="${API_BASE}/api/v1/runs/${data.run_id}/download/${docxFile.path}" download="${docxFile.name}">Tải Báo cáo Word (.docx)</a>`}
+       </div>`
+    : '';
+  document.getElementById('reportsTableWrap').innerHTML = dls.length
+    ? primaryDocxBanner + `<table><tr><th>Tên tệp kết quả</th><th>Loại</th><th>Dung lượng</th><th>Tải xuống</th></tr>${dls.map(f => {
+        const dlBtn = (f.ext === 'docx' && latestReportDocx)
+          ? `<button class="btn btn-outline" style="padding:5px 12px;font-size:12px;" onclick="downloadBase64Docx()">Tải xuống</button>`
+          : `<a class="btn btn-outline" style="padding:5px 12px;font-size:12px;text-decoration:none;" href="${API_BASE}/api/v1/runs/${data.run_id}/download/${f.path}" download="${f.name}">Tải xuống</a>`;
+        return `<tr><td><strong>${f.name}</strong></td><td><span class="badge badge-neutral">${f.ext.toUpperCase()}</span></td><td>${(f.bytes / 1024).toFixed(1)} KB</td><td>${dlBtn}</td></tr>`;
+      }).join('')}</table>`
+    : '<p style="color:var(--slate-muted);">Chưa có tệp báo cáo nào. Hãy bấm <strong>Chạy phân tích</strong> để tạo báo cáo.</p>';
   document.getElementById('adminTechMeta').innerHTML = `Mã phiên: <code>${data.run_id}</code> · Tổng thời gian: ${fmt(st.total_duration_ms)} ms · Skills: ${(st.completed_skills || []).join(' → ')}`;
   document.getElementById('logViewer').textContent = (data.log_lines && data.log_lines.length) ? data.log_lines.join('\n') : 'Phiên chạy hoàn tất.';
 }
